@@ -4,28 +4,28 @@
  "provider": "Microsoft Edge neural speech (edge-tts)",
  "synthetic_voice": true,
  "captions": "en",
- "total_seconds": 430.3,
+ "total_seconds": 431.5,
  "slides": [
   {
    "n": 1,
    "file": "audio/slide-01.mp3",
-   "duration": 21.768,
+   "duration": 20.472,
    "hold": false,
    "cues": [
     {
      "s": 0.1,
-     "e": 6.524,
-     "en": "Welcome to Class 14, the last class of this half: a review in three stations before the midterm."
+     "e": 5.629,
+     "en": "Welcome to Class 14, the last class of this half: a review in three stations."
     },
     {
-     "s": 6.524,
-     "e": 17.105,
+     "s": 5.629,
+     "e": 16.211,
      "en": "Today you use what you learned in Classes 1 to 13 on three problems: the materials and doping of a chip, copper deposition, and the choice between a supercapacitor and a battery."
     },
     {
-     "s": 17.105,
-     "e": 21.711,
-     "en": "Today's Exit Ticket form also asks about the whole course, once."
+     "s": 16.211,
+     "e": 20.408,
+     "en": "Today's anonymous feedback also asks about the whole course."
     }
    ]
   },
@@ -378,28 +378,28 @@
   {
    "n": 14,
    "file": "audio/slide-14.mp3",
-   "duration": 29.424,
+   "duration": 31.872,
    "hold": true,
    "cues": [
     {
      "s": 0.1,
-     "e": 7.158,
-     "en": "To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 14."
+     "e": 9.684,
+     "en": "Scan the code for Class 14. Open the Exit Ticket and enter your name and student I D. No sign-in is needed."
     },
     {
-     "s": 7.158,
-     "e": 14.276,
-     "en": "Paste the answers that the lab page copied for you. Then give your feedback on today, and on the whole course."
+     "s": 9.684,
+     "e": 16.337,
+     "en": "Paste the answers that the lab page copied for you. Then open the separate anonymous feedback form."
     },
     {
-     "s": 14.276,
-     "e": 20.816,
-     "en": "This is the only time the form asks about the course as a whole, so please take the time to answer it."
+     "s": 16.337,
+     "e": 22.724,
+     "en": "This is the only time it asks about the course as a whole, so please take the time to answer it."
     },
     {
-     "s": 20.816,
-     "e": 29.355,
-     "en": "If you studied on your own, choose On my own. The form is anonymous. Thank you for this half of the course."
+     "s": 22.724,
+     "e": 31.816,
+     "en": "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you for this half of the course."
     }
    ]
   }

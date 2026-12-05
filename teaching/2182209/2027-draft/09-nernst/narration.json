@@ -4,7 +4,7 @@
  "provider": "Microsoft Edge neural speech (edge-tts)",
  "synthetic_voice": true,
  "captions": "en",
- "total_seconds": 656.3,
+ "total_seconds": 660.7,
  "slides": [
   {
    "n": 1,
@@ -586,23 +586,23 @@
   {
    "n": 20,
    "file": "audio/slide-20.mp3",
-   "duration": 24.624,
+   "duration": 29.064,
    "hold": true,
    "cues": [
     {
      "s": 0.1,
-     "e": 6.947,
-     "en": "To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 9."
+     "e": 9.487,
+     "en": "Scan the code for Class 9. Open the Exit Ticket and enter your name and student I D. No sign-in is needed."
     },
     {
-     "s": 6.947,
-     "e": 15.737,
-     "en": "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear."
+     "s": 9.487,
+     "e": 19.632,
+     "en": "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear."
     },
     {
-     "s": 15.737,
-     "e": 24.553,
-     "en": "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 10."
+     "s": 19.632,
+     "e": 29.0,
+     "en": "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 10."
     }
    ]
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { course2027Feedback, type ExitTicketEdition } from "@/lib/exit-ticket-edition";
 import "./exit-ticket-form.css";
 
 type Fields = { studentName: string; studentId: string; answer: string; uncertainty: string };
@@ -32,7 +33,7 @@ function savedTime(value: string) {
   return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(date);
 }
 
-export default function ExitTicketForm({ lessonNumber, question }: { lessonNumber: number; question: string }) {
+export default function ExitTicketForm({ lessonNumber, question, edition = "classic" }: { lessonNumber: number; question: string; edition?: ExitTicketEdition }) {
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [fields, setFields] = useState<Fields>({ ...emptyFields });
   const [saved, setSaved] = useState<Submission | null>(null);
@@ -48,6 +49,7 @@ export default function ExitTicketForm({ lessonNumber, question }: { lessonNumbe
   const [justSaved, setJustSaved] = useState(false);
   const busy = useRef(false);
   const requestRef = useRef<AbortController | null>(null);
+  const endpoint = `/api/exit-tickets/${lessonNumber}${edition === "2027" ? "?edition=2027" : ""}`;
   const prefix = `exit-${lessonNumber}`;
   const savedFields = fieldsFrom(saved);
   const dirty = fieldNames.some(key => fields[key] !== savedFields[key]);
@@ -60,14 +62,14 @@ export default function ExitTicketForm({ lessonNumber, question }: { lessonNumbe
     setMessage("");
     try {
       const options = { credentials: "same-origin" as const, cache: "no-store" as const, signal: controller.signal };
-      let response = await fetch(`/api/exit-tickets/${lessonNumber}`, options);
+      let response = await fetch(endpoint, options);
       let payload = await readPayload(response);
       if (controller.signal.aborted) return;
       if (response.status === 401 && payload.error === "session_required") {
         const sessionResponse = await fetch("/api/exit-tickets/session", { ...options, method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
         const sessionPayload = await readPayload(sessionResponse);
         if (!sessionResponse.ok) throw new Error(sessionPayload.message || "We could not start your response. Please try again.");
-        response = await fetch(`/api/exit-tickets/${lessonNumber}`, options);
+        response = await fetch(endpoint, options);
         payload = await readPayload(response);
         if (controller.signal.aborted) return;
         if (response.status === 401) throw new Error("Your browser could not keep the response session. Allow cookies for this course website, then try loading again.");
@@ -89,7 +91,7 @@ export default function ExitTicketForm({ lessonNumber, question }: { lessonNumbe
       setMessage(error instanceof Error ? error.message : "We could not load your response. Please try again.");
       setLoadState("failed");
     }
-  }, [lessonNumber]);
+  }, [endpoint]);
 
   useEffect(() => {
     busy.current = false;
@@ -140,7 +142,7 @@ export default function ExitTicketForm({ lessonNumber, question }: { lessonNumbe
     const controller = new AbortController();
     requestRef.current = controller;
     try {
-      const response = await fetch(`/api/exit-tickets/${lessonNumber}`, {
+      const response = await fetch(endpoint, {
         method: "POST", credentials: "same-origin", cache: "no-store", signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...trimmed, revision: saved?.revision ?? 0 }),
@@ -190,7 +192,7 @@ export default function ExitTicketForm({ lessonNumber, question }: { lessonNumbe
       const response = await fetch("/api/exit-tickets/session", { ...options, method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       const payload = await readPayload(response);
       if (!response.ok) throw new Error(payload.message || "We could not start a new response. Your text is still here. Try again shortly.");
-      const check = await fetch(`/api/exit-tickets/${lessonNumber}`, options);
+      const check = await fetch(endpoint, options);
       const current = await readPayload(check);
       if (controller.signal.aborted) return;
       if (!check.ok) throw new Error(check.status === 401 ? "Your browser could not keep the response session. Allow cookies for this course website and try again. Your text is still here." : current.message || "We could not reopen the form. Your text is still here. Please try again.");
@@ -221,11 +223,11 @@ export default function ExitTicketForm({ lessonNumber, question }: { lessonNumbe
 
   return <section id="exit-ticket" className="ticket-section" aria-labelledby={`${prefix}-title`}>
     <div className="ticket-heading"><div><p className="eyebrow">LAST 5 MINUTES · CLASS {String(lessonNumber).padStart(2, "0")}</p><h2 id={`${prefix}-title`}>Online exit ticket</h2></div><span className="ticket-individual">Individual response</span></div>
-    <p><a className="text-action" href="#teaching-feedback">Give anonymous teaching feedback for this class ↓</a></p>
-    <details className="ticket-qr"><summary>Show the class QR code</summary>
+    <p><a className="text-action" href={edition === "2027" ? course2027Feedback(lessonNumber) : "#teaching-feedback"}>Give anonymous teaching feedback for this class</a></p>
+    {edition === "classic" && <details className="ticket-qr"><summary>Show the class QR code</summary>
       <img src={`/qr/exit-ticket-${String(lessonNumber).padStart(2, "0")}.png`} width="320" height="320" alt={`Class ${lessonNumber} QR code for the exit ticket and feedback`} />
       <a href={`/qr/exit-ticket-${String(lessonNumber).padStart(2, "0")}.png`} download>Download QR image</a>
-    </details>
+    </details>}
     <p className="ticket-question" id={`${prefix}-question`}>{question}</p>
     <p className="ticket-privacy">No sign-in is required. Your latest response for this class can be reopened in this browser for up to 30 days. On another device, submit a new response. Your instructor can view all submissions.</p>
     <p className="ticket-browser-notice">Use your own browser. Anyone using this browser profile may be able to reopen your saved answers. Your name and student ID are entered by you and are not verified automatically.</p>

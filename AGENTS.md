@@ -8,4 +8,4 @@ Build and test the public artifact, verify the GitHub Pages deployment and repor
 
 ## 2027 classes
 
-The course front page leads to `teaching/2182209/2027-draft/` (noindex). Its class folders are copies of `2027/sessions/NN-name/public/` from the course folder and must not be edited here; rebuild them there. The Exit Ticket posts to the shared feedback relay, which must list course 2182209 with 14 classes; never submit test responses. The earlier site is built under `classic/` and kept unlinked from the front page.
+The course front page leads to `teaching/2182209/2027-draft/` (noindex). Its class folders are copies of `2027/sessions/NN-name/public/` from the course folder and must not be edited here; rebuild them there. Stable class QR codes open `exit.html?s=N`. The named 2027 Exit Ticket and the separate anonymous feedback form use dedicated routes on the course portal. Never submit test responses to production. The earlier site is built under `classic/` and kept unlinked from the front page.

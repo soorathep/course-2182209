@@ -1,0 +1,349 @@
+--- a/sessions/01-atoms-ions/slides_s01.js
++++ b/sessions/01-atoms-ions/slides_s01.js
+@@ -79,7 +79,7 @@
+ <li>The slides have a narrated version with captions. Use it when you miss a class or want to review</li>
+ <li>Slides marked “D · Python” open the code behind a number when you press D. You can run it in the browser</li>
+ <li>The lab page runs on a laptop or a phone. Predict first, then check; the next step opens when you finish</li>
+-<li>Hand in the lab's answer file in myCourseVille. The Exit Ticket and feedback form is anonymous</li></ul></div>
++<li>Hand in the lab's answer file in myCourseVille. The Exit Ticket asks for your name and student ID. Teaching feedback is anonymous</li></ul></div>
+ <div class="col"><div class="panel grow"><table class="t" style="font-size:17px"><tr><th>Key</th><th>What it does</th></tr>
+ <tr><td>→ ←</td><td>Next or previous slide</td></tr><tr><td>D</td><td>Python for this slide</td></tr>
+ <tr><td>P</td><td>Play or pause the narration</td></tr><tr><td>C</td><td>Captions on or off</td></tr><tr><td>F</td><td>Full screen</td></tr></table>
+@@ -320,6 +320,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 1</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/01-atoms-ions/narration_s01.py
++++ b/sessions/01-atoms-ions/narration_s01.py
+@@ -45,7 +45,7 @@
+  "The slides have a narrated version like this one, with captions. Use it when you miss a class, or to review.",
+  "On slides marked D, Python, press the D key to see the code that produced the numbers. You can run it in your browser.",
+  "The lab page works on a laptop or a phone. You predict first and then check, and each step opens when you finish the one before.",
+- "At the end you download an answer file and upload it to myCourseVille. The Exit Ticket and feedback form is anonymous."],
++ "At the end you download an answer file and upload it to myCourseVille. Use your name and student ID for the Exit Ticket. Teaching feedback is anonymous."],
+ # 7 Start with a chip
+ ["Let us start with a chip. This is a simplified cross section, not to scale.",
+  "At the bottom is the silicon wafer, layer A. The transistors are built in it, in the doped regions shown as white bands.",
+@@ -156,7 +156,7 @@
+  "If you like, try the PhET simulation Build an Atom.",
+  "Class 2 asks why copper is a conductor and silicon dioxide is an insulator. The answer is in how their atoms bond."],
+ # 24 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 1.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 2."],
++["Scan the code for Class 1. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 2."],
+ ]
+--- a/sessions/02-bonding-materials/slides_s02.js
++++ b/sessions/02-bonding-materials/slides_s02.js
+@@ -294,6 +294,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 2</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/02-bonding-materials/narration_s02.py
++++ b/sessions/02-bonding-materials/narration_s02.py
+@@ -126,7 +126,7 @@
+  "Read OpenStax Chemistry two e, section seven point two on covalent bonding, and section ten point five on the solid state of matter.",
+  "And bring a calculator to Class 3, where we use moles and molar mass to find the mass of silicon dioxide grown on a wafer."],
+ # 22 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 2.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 3."],
++["Scan the code for Class 2. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 3."],
+ ]
+--- a/sessions/03-moles-stoichiometry/slides_s03.js
++++ b/sessions/03-moles-stoichiometry/slides_s03.js
+@@ -245,6 +245,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 3</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/03-moles-stoichiometry/narration_s03.py
++++ b/sessions/03-moles-stoichiometry/narration_s03.py
+@@ -111,7 +111,7 @@
+  "Read OpenStax Chemistry two e, section three point one on the mole concept and section four point three on reaction stoichiometry.",
+  "Class 4 is about solutions, concentration and electrolytes: how much copper sulfate is in a plating bath, and why the bath conducts."],
+ # 21 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 3.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 4."],
++["Scan the code for Class 3. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 4."],
+ ]
+--- a/sessions/04-solutions-electrolytes/slides_s04.js
++++ b/sessions/04-solutions-electrolytes/slides_s04.js
+@@ -223,6 +223,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 4</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/04-solutions-electrolytes/narration_s04.py
++++ b/sessions/04-solutions-electrolytes/narration_s04.py
+@@ -97,7 +97,7 @@
+  "Read OpenStax Chemistry two e, section three point three on molarity and section three point four on other units of concentration.",
+  "Class 5 is about acids, bases, pH and chemical equilibrium."],
+ # 19 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 4.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 5."],
++["Scan the code for Class 4. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 5."],
+ ]
+--- a/sessions/05-ph-equilibrium/slides_s05.js
++++ b/sessions/05-ph-equilibrium/slides_s05.js
+@@ -221,6 +221,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 5</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/05-ph-equilibrium/narration_s05.py
++++ b/sessions/05-ph-equilibrium/narration_s05.py
+@@ -104,7 +104,7 @@
+  "Read OpenStax Chemistry two e, section thirteen point one on chemical equilibria and section fourteen point two on pH and p O H.",
+  "Class 6 is about electronic materials: energy bands and the doping of silicon."],
+ # 20 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 5.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 6."],
++["Scan the code for Class 5. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 6."],
+ ]
+--- a/sessions/06-bands-doping/slides_s06.js
++++ b/sessions/06-bands-doping/slides_s06.js
+@@ -235,6 +235,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 6</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/06-bands-doping/narration_s06.py
++++ b/sessions/06-bands-doping/narration_s06.py
+@@ -101,7 +101,7 @@
+  "Read OpenStax Chemistry two e, section ten point five again on semiconductors. For more depth, OpenStax University Physics volume three, section nine point six covers semiconductors and doping.",
+  "Class 7 is about redox reactions and electron balance, where the copper two plus ion finally takes its two electrons."],
+ # 19 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 6.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 7."],
++["Scan the code for Class 6. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 7."],
+ ]
+--- a/sessions/07-redox-balance/slides_s07.js
++++ b/sessions/07-redox-balance/slides_s07.js
+@@ -305,6 +305,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 7</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/07-redox-balance/narration_s07.py
++++ b/sessions/07-redox-balance/narration_s07.py
+@@ -126,7 +126,7 @@
+  "Read OpenStax Chemistry two e, section four point two on oxidation-reduction reactions, and section seventeen point one on balancing with half-reactions.",
+  "Class 8 is about cells and batteries: the same two half-reactions, at two electrodes joined by a wire."],
+ # 20 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 7.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 8."],
++["Scan the code for Class 7. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 8."],
+ ]
+--- a/sessions/08-cells-batteries/slides_s08.js
++++ b/sessions/08-cells-batteries/slides_s08.js
+@@ -231,6 +231,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 8</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/08-cells-batteries/narration_s08.py
++++ b/sessions/08-cells-batteries/narration_s08.py
+@@ -108,7 +108,7 @@
+  "Read OpenStax Chemistry two e, section seventeen point two on galvanic cells, and section seventeen point five on batteries and fuel cells.",
+  "Class 9 is about cell potentials and the Nernst equation, and where the one point one volts of the Daniell cell comes from."],
+ # 20 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 8.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 9."],
++["Scan the code for Class 8. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 9."],
+ ]
+--- a/sessions/09-nernst/slides_s09.js
++++ b/sessions/09-nernst/slides_s09.js
+@@ -210,6 +210,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 9</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/09-nernst/narration_s09.py
++++ b/sessions/09-nernst/narration_s09.py
+@@ -109,7 +109,7 @@
+  "Read OpenStax Chemistry two e, section seventeen point three on electrode and cell potentials, and section seventeen point four on potential, free energy and equilibrium.",
+  "Class 10 is about Faraday's law and battery capacity: how much copper a current deposits, and what amp hours and watt hours mean."],
+ # 20 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 9.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 10."],
++["Scan the code for Class 9. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 10."],
+ ]
+--- a/sessions/10-faraday-capacity/slides_s10.js
++++ b/sessions/10-faraday-capacity/slides_s10.js
+@@ -195,6 +195,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 10</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/10-faraday-capacity/narration_s10.py
++++ b/sessions/10-faraday-capacity/narration_s10.py
+@@ -98,7 +98,7 @@
+  "Read OpenStax Chemistry two e, section seventeen point seven on electrolysis, the part on quantitative aspects.",
+  "Class 11 is about the electric double layer and supercapacitors: charge stored at a surface, without a reaction."],
+ # 19 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 10.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 11."],
++["Scan the code for Class 10. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 11."],
+ ]
+--- a/sessions/11-edlc/slides_s11.js
++++ b/sessions/11-edlc/slides_s11.js
+@@ -217,6 +217,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 11</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/11-edlc/narration_s11.py
++++ b/sessions/11-edlc/narration_s11.py
+@@ -102,7 +102,7 @@
+  "Read OpenStax University Physics volume two, section eight point one on capacitors and capacitance, and section eight point three on the energy stored in a capacitor.",
+  "Class 12 is about electrode kinetics and mass transport: why a reaction needs extra voltage to run fast, and where the limit is."],
+ # 19 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 11.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 12."],
++["Scan the code for Class 11. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 12."],
+ ]
+--- a/sessions/12-kinetics-transport/slides_s12.js
++++ b/sessions/12-kinetics-transport/slides_s12.js
+@@ -208,6 +208,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 12</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/12-kinetics-transport/narration_s12.py
++++ b/sessions/12-kinetics-transport/narration_s12.py
+@@ -102,7 +102,7 @@
+  "Read OpenStax Chemistry two e, section twelve point five on collision theory and activation energy, and section twelve point seven on catalysis.",
+  "Class 13 is about the copper Pourbaix diagram: which form of copper is stable at each pH and potential."],
+ # 19 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 12.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 13."],
++["Scan the code for Class 12. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 13."],
+ ]
+--- a/sessions/13-cu-pourbaix/slides_s13.js
++++ b/sessions/13-cu-pourbaix/slides_s13.js
+@@ -199,6 +199,6 @@
+ S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 13</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last five minutes."});
+--- a/sessions/13-cu-pourbaix/narration_s13.py
++++ b/sessions/13-cu-pourbaix/narration_s13.py
+@@ -99,7 +99,7 @@
+  "Read OpenStax Chemistry two e, section seventeen point six on corrosion.",
+  "Class 14 is a review in three stations. Bring your answers from Labs 6, 10 and 11, because you will use those numbers again."],
+ # 19 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 13.",
+- "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 14."],
++["Scan the code for Class 13. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 14."],
+ ]
+--- a/sessions/14-review/slides_s14.js
++++ b/sessions/14-review/slides_s14.js
+@@ -142,6 +142,6 @@
+ S.push({kicker:"Exit Ticket and course feedback · 15 minutes", title:"Exit Ticket, and feedback on the whole course", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>Scan the code and choose <b>Class 14</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+ <li>Feedback on today, then on the whole course: this is the only time the form asks about the course as a whole</li><li>Studying on your own? Choose "On my own"</li></ul>
+-<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
++<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+ notes:"Leave this slide on screen for the last fifteen minutes."});
+--- a/sessions/14-review/narration_s14.py
++++ b/sessions/14-review/narration_s14.py
+@@ -11,7 +11,7 @@
+ # 1 Title
+ ["Welcome to Class 14, the last class of this half: a review in three stations.",
+  "Today you use what you learned in Classes 1 to 13 on three problems: the materials and doping of a chip, copper deposition, and the choice between a supercapacitor and a battery.",
+- "Today's Exit Ticket form also asks about the whole course, once."],
++ "Today's anonymous feedback also asks about the whole course."],
+ # 2 Plan
+ ["Here is the plan for today.",
+  "A five minute activity, then ten minutes on the course as a whole and on how the stations work.",
+@@ -74,7 +74,7 @@
+  "The band gaps of Class 6, the potentials of Class 9, and the Pourbaix map of Class 13 return when semiconductors meet solutions.",
+  "Keep your lab answer files. They hold the numbers you will need again."],
+ # 14 Exit Ticket
+-["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 14.",
+- "Paste the answers that the lab page copied for you. Then give your feedback on today, and on the whole course. This is the only time the form asks about the course as a whole, so please take the time to answer it.",
+- "If you studied on your own, choose On my own. The form is anonymous. Thank you for this half of the course."],
++["Scan the code for Class 14. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
++ "Paste the answers that the lab page copied for you. Then open the separate anonymous feedback form. This is the only time it asks about the course as a whole, so please take the time to answer it.",
++ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you for this half of the course."],
+ ]
