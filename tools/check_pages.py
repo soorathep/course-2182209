@@ -162,13 +162,16 @@ def check(root):
     require(f'{PORTAL}/lessons/${{n}}#exit-ticket' in demo_source, "Demo: missing live exit-ticket destination")
     check_docs(root)
     front = f"{DRAFT}/index.html"
-    require(front in pages and (SITE + DRAFT + "/") in {u.split("#")[0] for _, _, u in pages["index.html"].links}, "Front page must lead to the 2027 classes")
+    require(front in pages and (SITE + DRAFT + "/") in {u.split("#")[0] for _, _, u in pages["index.html"].links}, "Front page must lead to the Semester 2/2026 classes")
+    for name in ("index.html", front, f"{DRAFT}/exit.html"):
+        title = (root / name).read_text(encoding="utf-8").partition("<title>")[2].partition("</title>")[0]
+        require("Semester 2/2026" in title, f"{name}: wrong academic term in the page title")
     drafts = [name for name in pages if name.startswith(DRAFT + "/") or name == "index.html"]
     for name in drafts:
         require('<meta name="robots" content="noindex">' in (root / name).read_text(encoding="utf-8"), f"{name}: missing noindex")
     linked = {u for _, _, u in pages[front].links}
-    require(not any("/classic/lessons/" in u or "/classic/index.html" in u or u.endswith("/classic/") for u in linked), "2027 front page must not link the earlier lesson pages")
-    print(f"Passed: {len(files)} approved public files; earlier site under classic/ with 14 lessons, demos, downloads, form links and anchors; front page leads to the 2027 classes; {len(drafts)} noindex pages.")
+    require(not any("/classic/lessons/" in u or "/classic/index.html" in u or u.endswith("/classic/") for u in linked), "Semester 2/2026 front page must not link the earlier lesson pages")
+    print(f"Passed: {len(files)} approved public files; earlier site under classic/ with 14 lessons, demos, downloads, form links and anchors; front page leads to the Semester 2/2026 classes; {len(drafts)} noindex pages.")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "pages"
 PORTAL = "https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site"
 COURSE = "Chemistry for Semiconductor Engineering"
-DRAFT = "teaching/2182209/2027-draft"   # the 2027 classes: the course front page
+DRAFT = "teaching/2182209/2027-draft"   # stable path for Semester 2/2026
 CLASSIC = "classic/"                      # the earlier lesson site, kept but not linked from the front page
 MODULES = [
     ("foundations", "Foundations", 1, 5, "Atoms, bonding, chemical quantities, and solutions"),
@@ -160,7 +160,7 @@ def build():
     outputs["demo.html"] = source_demo.replace(template_link, f'href="{PORTAL}/lessons/${{n}}#exit-ticket"').encode()
 
     # The earlier site moves under classic/ unchanged (all its links are relative). The front page
-    # redirects to the 2027 classes, which are copied byte for byte as built in the course folder.
+    # redirects to the Semester 2/2026 classes, which are copied byte for byte as built in the course folder.
     outputs = {(name if name == ".nojekyll" else CLASSIC + name): payload for name, payload in outputs.items()}
     outputs["index.html"] = (TEMPLATES / "root-redirect.html").read_bytes()
     for path in sorted((ROOT / DRAFT).rglob("*")):

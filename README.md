@@ -1,10 +1,14 @@
 # 2182209 Chemistry for Semiconductor Engineering
 
-**2027 offering (Classes 1 to 14, January to February 2027).** The front page redirects to `teaching/2182209/2027-draft/`, which holds each class's narrated slides, lab page, Python module and a class response page (`exit.html?s=N`). The response page links to the named exit ticket on the course portal and has a separate anonymous teaching-feedback form. These files are built in `2027/sessions/` in the course folder on the instructor's Mac and copied here unchanged; `scripts/build_pages.py` copies them into `_site/` byte for byte. Lab credit is the answer file each student uploads to myCourseVille. Folder names are fixed once their QR codes exist.
+## Semester 2, academic year 2026
 
-Review the two forms in [2027 exit-ticket responses](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor/exit-tickets?edition=2027) and [2027 anonymous teaching feedback](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor/teaching-feedback-2027).
+Classes 1 to 14 run from January to February 2027. The folder names, QR codes and portal identifiers use the calendar year to keep existing links and submissions intact.
 
-**Earlier lesson site.** The material described below is still built, unchanged, under `classic/` and is not linked from the 2027 front page, except for the practice worksheet PDFs. The 2027 offering has its own submission records and instructor view on the same portal.
+The front page redirects to `teaching/2182209/2027-draft/`, which holds each class's narrated slides, lab page, Python module and a class response page (`exit.html?s=N`). The response page links to the named exit ticket on the course portal and has a separate anonymous teaching-feedback form. These files are built in `2027/sessions/` in the course folder on the instructor's Mac and copied here unchanged. `scripts/build_pages.py` copies them into `_site/` byte for byte. Lab credit is the answer file each student uploads to myCourseVille. Folder names are fixed once their QR codes exist.
+
+Review [Semester 2/2026 exit-ticket responses](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor/exit-tickets?edition=2027) and [Semester 2/2026 anonymous teaching feedback](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor/teaching-feedback-2027).
+
+**Earlier lesson site.** The material described below is still built, unchanged, under `classic/` and is not linked from the Semester 2/2026 front page, except for the practice worksheet PDFs. The Semester 2/2026 offering has its own submission records and instructor view on the same portal.
 
 
 This repository contains the English public materials for the 14 classes before the midterm. Students can use the [course portal](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/#lessons) for lessons, demos, worksheets and online exit tickets. The [instructor area](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor) requires an authorized login.
@@ -23,7 +27,7 @@ The QR code opens the named exit ticket, with a link at the top to a separate an
 
 The QR assets are generated from the class prompts in `content/course-data.json` using `figures/build_exit_qr.py`. The same generated manifest and PNG files are inputs to `scripts/build_exit_slides.mjs` for the editable deck.
 
-The source patch for the 2027 slide and narration instructions is in `classroom/2027-response-instructions.patch`. The updated recordings use the same synthetic voice.
+The source patch for the Semester 2/2026 slide and narration instructions is in `classroom/2027-response-instructions.patch`. The updated recordings use the same synthetic voice.
 
 The reviewed portal source changes are in `portal/`, outside the Pages artifact. They apply to the authenticated Sites project at baseline `50873dfea9cf6d33b80884e1238abaaf5a71a242`. The QR images and slide downloads are shared from `public/`. Apply these changes alongside the existing portal migrations, then build and test with the Sites workflow.
 
