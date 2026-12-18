@@ -83,17 +83,19 @@ button.ghost.on{background:var(--teal);color:#fff}
 <div class="sub">About 60 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
 <nav aria-label="Class links">
 <a href="../start.html">Start Here</a>
+<a href="../start.html#map-14">Class 14 outcomes</a>
 <a href="before.html#essentials">Before Class Essentials</a>
 <a href="after.html">After Class</a>
 <a href="#handin">Submit lab</a>
 <a href="#fin">Exit Ticket</a>
 </nav>
+<p class="note"><b>Lab focus</b> · Integrate Si doping, Cu plating and storage data in three review stations.</p>
 </header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
 <p>Three stations review Classes 1 to 13. Work through them in any order your instructor gives; each takes about 20 minutes. Write down which class each formula came from. Each station opens on its own; inside a station, the second step stays locked until you finish the first. The Explain step opens when all three stations are done. After two tries the expected value is shown.</p>
 <p class="note"><b>What runs where.</b> The expected values come from <a href="review_checks.py">review_checks.py</a>, computed in advance. No Python is installed or run on your device. To run the Python yourself, open the slides and press D, or run review_checks.py in desktop Python.</p>
-<p class="note">The lock order is Station 1, 2, 3. If your group starts at Station 2 or 3, read and work it on paper first, then enter the answers when you reach it here.</p></section>
+<p class="note">Start at any station. Complete both steps at all three stations to unlock Explain.</p></section>
 <section class="card" id="data"><h2>Data</h2>
 <table class="tb"><tr><th>Quantity</th><th class="n">Value</th></tr>
 <tr><td>Si: n<sub>i</sub>; μ<sub>n</sub>, μ<sub>p</sub>; atoms per cm³</td><td class="n">1.45 × 10<sup>10</sup> cm<sup>−3</sup>; 1350, 480 cm²/(V·s); 4.99 × 10<sup>22</sup></td></tr>
@@ -112,16 +114,17 @@ button.ghost.on{background:var(--teal);color:#fff}
  <div class="chk"><span>Is the doped wafer electrically charged?</span><select id="c1f"><option value="">choose</option><option value="no">no: each free electron is balanced by a fixed P+</option><option value="neg">yes, negative</option></select><span class="fb" id="f1f"></span></div>
  <button data-check="1b">Check</button></div>
 </section>
-<section class="card" id="t2"><h2>Station 2 · Cu deposition (Classes 9, 10, 13)</h2>
+<section class="card" id="t2"><h2>Station 2 · Cu deposition (Classes 9, 10, 12, 13)</h2>
 <div class="step" data-step="2a"><span class="tag r">RECOMPUTE</span>Cu is plated at 0.100 A for 600 s, 90% efficiency, on 10.0 cm².
  <div class="chk"><span>Mass of Cu, mg</span><input type="text" id="c2a" inputmode="decimal"><span class="fb" id="f2a"></span></div>
  <div class="chk"><span>Thickness, µm</span><input type="text" id="c2b" inputmode="decimal"><span class="fb" id="f2b"></span></div>
  <button data-check="2a">Check</button></div>
 <div class="step" data-step="2b"><span class="tag c">CHECK</span>The bath and its potential.
  <div class="chk"><span>E(Cu<sup>2+</sup>/Cu) at [Cu<sup>2+</sup>] = 0.010 M, V</span><input type="text" id="c2c" inputmode="decimal"><span class="fb" id="f2c"></span></div>
- <div class="chk"><span>Stable form of Cu in an acid bath at pH 1, +0.5 V</span><select id="c2d"><option value="">choose</option><option value="Cu">Cu</option><option value="Cu2+">Cu2+</option><option value="CuO">CuO</option></select><span class="fb" id="f2d"></span></div>
- <div class="chk"><span>To plate twice as thick in the same time, double</span><select id="c2e"><option value="">choose</option><option value="j">the current density</option><option value="A">the area</option></select><span class="fb" id="f2e"></span></div>
+ <div class="chk"><span>Stable form on the Class 13 map at pH 1 and +0.50 V vs SHE (25 °C, [Cu²⁺] = 10⁻⁶ M)</span><select id="c2d"><option value="">choose</option><option value="Cu">Cu</option><option value="Cu2+">Cu2+</option><option value="CuO">CuO</option></select><span class="fb" id="f2d"></span></div>
+ <div class="chk"><span>At constant efficiency, well below the transport limit, to plate twice as thick in the same time, double</span><select id="c2e"><option value="">choose</option><option value="j">the current density</option><option value="A">the area</option></select><span class="fb" id="f2e"></span></div>
  <button data-check="2b">Check</button></div>
+<p class="note"><b>Process case for Explain.</b> A different plating run produces uneven Cu at |j| = 0.90 j<sub>lim</sub>. Consider how transport varies across the wafer. The map point above is separate from the plating cathode potential. The current ratio here is independent of the 90% current efficiency in the first calculation.</p>
 </section>
 <section class="card" id="t3"><h2>Station 3 · A supercapacitor or a battery (Classes 10, 11)</h2>
 <div class="step" data-step="3a"><span class="tag r">RECOMPUTE</span>Energy stored, and energy needed.
@@ -138,7 +141,7 @@ button.ghost.on{background:var(--teal);color:#fff}
  <button data-check="3b">Check</button></div>
 </section>
 <section class="card" id="t4"><h2>Explain</h2>
-<div class="step" data-step="4a"><span class="tag e">EXPLAIN</span>Pick one number from each station. For each, say which class its formula came from and what it tells an engineer making or powering a chip.
+<div class="step" data-step="4a"><span class="tag e">EXPLAIN</span><b>CLOs 1, 2, 3</b> · Report one numerical result from each station with units where applicable. Explain the Si carrier trend and the storage choice. For Cu, connect a failure risk to the data, propose one change and name a measurement to verify it.
  <textarea id="e5"></textarea><button data-save="4a">Save</button></div>
 </section>
 <section class="card" id="handin">
@@ -157,8 +160,8 @@ button.ghost.on{background:var(--teal);color:#fff}
 </details>
 </section>
 <section class="card" id="fin" data-step="fin">
-<h2>Class 14 Exit Ticket</h2>
-<p class="prompt">A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery.</p>
+<h2>Class 14 Exit Ticket · CLOs 1, 2</h2>
+<p class="prompt">A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery. Calculate the energy needed and check both power limits.</p>
 <p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
 <a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=14" target="_blank" rel="noopener">Open the Exit Ticket</a>
 <h3>Optional teaching feedback</h3>

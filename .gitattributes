@@ -1,2 +1,4 @@
 # Preserve the spreadsheet downloads exactly as distributed to students.
 public/datasets/*.csv -text whitespace=cr-at-eol
+# Preserve PDF streams and byte offsets even when the file starts with ASCII link annotations.
+teaching/2182209/2027-draft/*.pdf binary

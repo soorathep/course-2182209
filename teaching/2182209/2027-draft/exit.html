@@ -72,6 +72,7 @@ form > .status.err { background: #fbeee9; border-left: 4px solid #BE654C; paddin
   </nav>
   <section id="ticket" aria-labelledby="ticket-title">
     <h2 id="ticket-title">Exit Ticket</h2>
+    <a id="ticket-outcomes" href="start.html#mapping">Class outcomes</a>
     <p>Your instructor can see your name, student ID and answers. No sign-in is needed.</p>
     <form id="ticket-form" method="post" autocomplete="off">
       <fieldset id="ticket-fields" disabled>
@@ -81,7 +82,7 @@ form > .status.err { background: #fbeee9; border-left: 4px solid #BE654C; paddin
           <label>Student ID<input name="studentId" type="text" maxlength="30" required spellcheck="false" autocapitalize="none" pattern="[A-Za-z0-9._\-]{1,30}" title="Use letters, digits, periods, underscores or hyphens."></label>
         </div>
         <label class="q" id="question" for="answer"></label>
-        <p class="hint" id="answer-help">Use your own words. One or two sentences are enough.</p>
+        <p class="hint" id="answer-help">Address both parts in your own words. One or two sentences are enough.</p>
         <textarea id="answer" name="answer" aria-describedby="answer-help" maxlength="5000" required></textarea>
         <label class="q" for="uncertainty">What is still unclear?</label>
         <p class="hint" id="uncertainty-help">Name one topic or write “None” if you feel confident.</p>
@@ -209,6 +210,103 @@ const questions = [
   "A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime?",
   "A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery."
 ];
+// Keep the portal-validated question stable. Each cue specifies the evidence to include in the same answer.
+const ticketCues = [
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Give the proton and electron counts for Si⁻ (atomic number 14)."
+  },
+  {
+    "clo": [
+      1
+    ],
+    "cue": "Relate bonding to mobile electrons and choose a wire coating."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Include the mass of oxide made from 1.00 mol Si."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Use 0.100 M as the initial concentration and identify what is conserved."
+  },
+  {
+    "clo": [
+      2
+    ],
+    "cue": "State the factor and the direction of the change."
+  },
+  {
+    "clo": [
+      1
+    ],
+    "cue": "Identify the majority carrier and the charge left on the donor."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Show how many electrons are transferred."
+  },
+  {
+    "clo": [
+      1
+    ],
+    "cue": "Trace the electron path through the load."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Estimate the voltage shift for a tenfold decrease at 25 °C."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Compare the mass and thickness ratios."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Use the energy formula and contrast charge storage with a metal-ion battery."
+  },
+  {
+    "clo": [
+      1,
+      3
+    ],
+    "cue": "Relate this to uneven plating and name a measurement to test the effect of stirring."
+  },
+  {
+    "clo": [
+      1,
+      3
+    ],
+    "cue": "Suggest a potential change to reduce Cu loss and a measurement to test it."
+  },
+  {
+    "clo": [
+      1,
+      2
+    ],
+    "cue": "Calculate the energy needed and check both power limits."
+  }
+];
 const TOTAL = questions.length;
 const $ = (id) => document.getElementById(id);
 const selectedClass = () => Number($('session').value);
@@ -248,7 +346,10 @@ function updateClass() {
     tickets.set(currentClass, { ticketKey: crypto.randomUUID(), revision: 0, saved: false, fields: {} });
   }
   const ticket = tickets.get(currentClass);
-  $('question').textContent = questions[currentClass - 1];
+  const { clo, cue } = ticketCues[currentClass - 1];
+  $('question').textContent = questions[currentClass - 1] + ' ' + cue;
+  $('ticket-outcomes').textContent = 'Class ' + currentClass + ' · CLO' + (clo.length > 1 ? 's ' : ' ') + clo.join(', ');
+  $('ticket-outcomes').href = 'start.html#map-' + currentClass;
   $('ticket-title').textContent = 'Class ' + currentClass + ' Exit Ticket';
   $('feedback-title').textContent = 'Class ' + currentClass + ' anonymous feedback';
   ticketForm.reset();

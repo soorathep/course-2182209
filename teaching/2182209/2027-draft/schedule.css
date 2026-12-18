@@ -68,6 +68,30 @@ article {
 time { color: var(--slate); font-size: .9375rem; }
 dl, dd { margin: 0; }
 dt { margin-top: .8rem; }
+.class-clo { display: inline-block; font-size: .925rem; }
+.outcomes dt { color: var(--teal); }
+.map table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.map th, .map td {
+  padding: .65rem .5rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  white-space: nowrap;
+}
+.map thead { background: var(--teal); color: white; }
+.map th:nth-child(2), .map .task { text-align: left; white-space: normal; }
+.map tr:target, .outcomes dt:target + dd { background: var(--paper); }
+.map tr, .syllabus h2 { scroll-margin-top: 1rem; }
+.map td a, .map th a { display: inline-block; padding: .4rem; }
+@media screen and (max-width: 43rem) {
+  .map table, .map tbody { display: block; }
+  .map thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .map tr { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); padding: .625rem 0; }
+  .map th, .map td { padding: .25rem; border: 0; }
+  .map th, .map .task { grid-column: 1 / -1; text-align: left; }
+  .map th a::before { content: "Lab "; }
+  .map th a, .map td a { padding: 0; }
+  .map td[data-label]::before { content: attr(data-label); display: block; font-size: .875rem; font-weight: bold; }
+}
 @media (max-width: 43rem) {
   section { padding: 1rem; }
   article { display: block; }
@@ -93,4 +117,11 @@ dt { margin-top: .8rem; }
   dt, p { margin: 4pt 0 0; }
   a { color: inherit; text-decoration: none; }
   article, .syllabus section { break-inside: avoid; }
+  .syllabus .outcomes { break-before: page; }
+  .syllabus .map { break-before: page; break-inside: auto; }
+  .map table { font-size: 10pt; margin-top: 8pt; }
+  .map thead { background: white; color: inherit; }
+  .map tr { break-inside: avoid; }
+  .map th, .map td { padding: 4pt; }
+  .map td a, .map th a { padding: 0; }
 }

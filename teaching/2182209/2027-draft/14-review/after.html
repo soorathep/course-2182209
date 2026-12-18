@@ -37,8 +37,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .card p{margin:8px 0}.card ul,.card ol{margin:6px 0 8px;padding-left:22px}.card li{margin:3px 0}
@@ -71,7 +79,7 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <tr><td>1</td><td>Holes in Si with 10<sup>16</sup> cm<sup>−3</sup> P</td><td class="n">2.10 × 10<sup>4</sup> cm<sup>−3</sup></td></tr>
 <tr><td>1</td><td>ρ of that Si; pure Si ÷ doped</td><td class="n">0.462 Ω·cm; 5.09 × 10<sup>5</sup></td></tr>
 <tr><td>2</td><td>Cu at 0.100 A, 600 s, 90%, 10.0 cm²</td><td class="n">17.78 mg, 1.985 µm</td></tr>
-<tr><td>2</td><td>Stable form at pH 1, +0.5 V</td><td class="n">Cu<sup>2+</sup></td></tr>
+<tr><td>2</td><td>Class map at pH 1, +0.50 V vs SHE</td><td class="n">Cu<sup>2+</sup></td></tr>
 <tr><td>3</td><td>EDLC 4.4 F at 2.7 V; Li-ion 100 mAh at 3.7 V</td><td class="n">16.0 J, 5 W; 1332 J, 0.74 W</td></tr>
 <tr><td>3</td><td>3 W for 5 s; 0.10 W for 1 h</td><td class="n">EDLC; battery</td></tr></table></div></section><section class="card"><div class="hd"><h2>Mixed practice, in exam style</h2><p>Each question uses more than one class. Work on paper, with units. Constants: N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>, F = 96 485 C/mol, e = 1.602 × 10<sup>−19</sup> C; M: Cu 63.55, Si 28.09, O 16.00 g/mol; Cu density 8.96 g/cm³.</p>
 <p class="q">1. (Classes 1, 3, 7) How many Cu<sup>2+</sup> ions are in 25.0 mL of 0.200 M CuSO<sub>4</sub>, and how many electrons are needed to plate them all?</p></div><details><summary>Answer</summary>n = 5.00 × 10<sup>−3</sup> mol = 3.01 × 10<sup>21</sup> ions; electrons 2 × that = 6.02 × 10<sup>21</sup> (0.0100 mol).</details>
@@ -80,7 +88,7 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <p class="q">4. (Classes 2, 6) A Si layer doped with 10<sup>16</sup> cm<sup>−3</sup> of P has ρ = 0.46 Ω·cm. Find R for a strip 100 µm long, 10 µm wide and 1 µm thick.</p><details><summary>Answer</summary>R = ρL/A = 0.46 × 0.0100 cm / (1.0 × 10<sup>−3</sup> × 1.0 × 10<sup>−4</sup> cm²) = 4.6 × 10<sup>4</sup> Ω.</details>
 <p class="q">5. (Classes 3, 7) Thermal oxidation turns 44 nm of Si into 100 nm of SiO<sub>2</sub>. Which element is oxidized, and how many electrons does each Si atom lose?</p><details><summary>Answer</summary>Si, from 0 to +4: 4 electrons per Si. O goes from 0 to −2 (reduced).</details>
 <p class="q">6. (Classes 8, 10, 11) A sensor needs 0.50 W for 30 s, once a minute, for years. Compare a 10 F, 2.7 V supercapacitor and a 50 mAh, 3.7 V cell limited to 1C.</p><details><summary>Answer</summary>Load: 15 J per pulse. Supercap: 36 J and plenty of power, and it survives hundreds of thousands of cycles: fits. Battery: 666 J, but 1C = 0.050 A × 3.7 V = 0.19 W, below 0.50 W: does not fit.</details>
-<p class="q">7. (Classes 12, 13) A Cu plating bath at pH 1 is run at 90% of its limiting current. Explain what the Pourbaix map says about Cu<sup>2+</sup> in the bath, and why running so close to j<sub>lim</sub> is a bad idea.</p><details><summary>Answer</summary>At pH 1 and potentials above 0.16 V Cu<sup>2+</sup> stays dissolved, so the bath is stable. Near j<sub>lim</sub>, Cu<sup>2+</sup> runs short at the surface; extra voltage goes to H<sub>2</sub>, the efficiency falls and the deposit grows rough.</details>
+<p class="q">7. (Classes 12, 13) On the Class 13 map at 25 °C and [Cu<sup>2+</sup>] = 10⁻⁶ M, identify the stable species at pH 1 and +0.50 V vs SHE. Separately, a plating line produces uneven Cu at |j| = 0.90 j<sub>lim</sub>. Explain one possible cause, propose one change and name a measurement to test it.</p><details><summary>Answer</summary>The map predicts dissolved Cu<sup>2+</sup> at the specified point. That point does not set the plating cathode potential or predict a rate. Near the transport limit, differences in flow can deplete Cu<sup>2+</sup> more in some locations and make deposition uneven. Try more uniform agitation at fixed current, time and area. Compare the thickness range across matched samples before and after the change. A smaller range supports this explanation.</details>
 <p class="q">8. (Classes 5, 9) Why does the Nernst equation use log<sub>10</sub>, like pH? What does one decade of concentration change in each?</p><details><summary>Answer</summary>Both measure concentrations that span many powers of ten. One decade changes pH by 1 unit, and E by 0.0592/n V at 25 °C.</details></section><section class="card"><div class="hd"><h2>After the midterm</h2><p>Classes 15 to 28 are taught by Chanon Pornrungroj. Classes 15 to 20 cover Cu electroplating, bath additives, damascene and CMP, using Classes 9, 10, 12 and 13. Classes 21 and 22 cover photoelectrochemistry, using the band gaps of Class 6. Classes 25 and 26 cover corrosion, using Classes 9, 12 and 13.</p>
 <p>Keep your lab answer files and these notes. They hold the numbers you will need again.</p></div></section>
 <p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · Semester 2/2026</p>

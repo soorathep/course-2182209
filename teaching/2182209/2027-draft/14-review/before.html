@@ -37,8 +37,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .card p{margin:8px 0}.card ul,.card ol{margin:6px 0 8px;padding-left:22px}.card li{margin:3px 0}
@@ -80,7 +88,7 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <tr><td>Mass plated</td><td>m = ε Q M / (zF), z = 2 for Cu</td><td>7, 10</td></tr>
 <tr><td>Thickness</td><td>h = m / (ρA); depends on j and t, not A</td><td>10</td></tr>
 <tr><td>Potential of Cu</td><td>E = 0.34 + (0.0592/2) log<sub>10</sub>[Cu<sup>2+</sup>]</td><td>9</td></tr>
-<tr><td>Stable form of Cu</td><td>read the Pourbaix map at the bath's pH and E</td><td>13</td></tr></table></div></section><section class="card"><div class="hd"><h2>Station 3: a supercapacitor or a battery <span class='time'>7 min</span></h2><table><tr><th>Idea</th><th>Formula or rule</th><th>Class</th></tr>
+<tr><td>Stable form of Cu</td><td>use pH and a specified potential vs SHE on the class map</td><td>13</td></tr></table></div></section><section class="card"><div class="hd"><h2>Station 3: a supercapacitor or a battery <span class='time'>7 min</span></h2><table><tr><th>Idea</th><th>Formula or rule</th><th>Class</th></tr>
 <tr><td>Energy a load needs</td><td>E = P × t (J = W × s)</td><td>new today</td></tr>
 <tr><td>Energy in a capacitor</td><td>E = ½ C V²</td><td>11</td></tr>
 <tr><td>Energy in a battery</td><td>E = Ah × V × 3600 (J)</td><td>10</td></tr>

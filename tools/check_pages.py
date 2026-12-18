@@ -138,6 +138,16 @@ def check_semester(root, pages):
     form = (directory / "exit.html").read_text(encoding="utf-8")
     prompts, _ = json.JSONDecoder().raw_decode(form.split("const questions = ", 1)[1])
     require(questions == prompts and len(set(prompts)) == len(prompts) == 14, "Check the 14 portal and Pages prompts")
+    cues, _ = json.JSONDecoder().raw_decode(form.split("const ticketCues = ", 1)[1])
+    require(len(cues) == len(prompts), "Each class needs a ticket instruction")
+    syllabus = (directory / "start.html").read_text(encoding="utf-8")
+    targets = pages[f"{DRAFT}/start.html"].targets
+    require({f"clo-{i}" for i in range(1, 6)} <= targets, "Check the five course outcomes")
+    with ZipFile(directory / "2182209-Syllabus-S2-2026.docx") as doc:
+        require(doc.testzip() is None, "Damaged pre-midterm syllabus")
+        syllabus_word = "".join(ElementTree.fromstring(doc.read("word/document.xml")).itertext())
+    course_map = (directory / "2182209-CLO-map-S2-2026.pdf").read_bytes()
+    require(course_map.startswith(b"%PDF-") and course_map.rstrip().endswith(b"%%EOF"), "Damaged CLO map")
     require({"ticket-form", "f", "feedback"} <= pages[f"{DRAFT}/exit.html"].targets, "Missing ticket or feedback form")
     home = pages[f"{DRAFT}/index.html"]
     base = SITE + DRAFT + "/"
@@ -149,10 +159,20 @@ def check_semester(root, pages):
         exit_url = f"{base}exit.html?s={n}"
         for url in (exit_url, exit_url + "#feedback", base + folder.name + "/before.html#essentials"):
             require(("a", "href", url) in home.links, f"Class {n}: missing schedule link {url}")
-        for name in ("slides.html", "lab.html"):
+        cue = cues[n - 1]
+        require(cue["cue"].strip() and cue["clo"] and set(cue["clo"]) <= {1, 2, 3}, f"Class {n}: invalid ticket cue")
+        full_question = question + " " + cue["cue"]
+        require(full_question in syllabus_word, f"Class {n}: check the Word syllabus question")
+        numbers = ", ".join(map(str, cue["clo"]))
+        label = ("CLOs " if len(cue["clo"]) > 1 else "CLO ") + numbers
+        require(f"map-{n}" in targets and f'aria-label="Class {n} Exit Ticket, {label}">{numbers}</a>' in syllabus,
+                f"Class {n}: check the syllabus mapping")
+        for name in ("index.html", "slides.html", "lab.html"):
             content = (folder / name).read_text(encoding="utf-8")
-            require(escape(question, quote=False) in content and exit_url + '"' in content,
-                    f"Class {n}: inconsistent ticket question or URL in {name}")
+            link = f"../exit.html?s={n}" if name == "index.html" else exit_url
+            require(escape(full_question, quote=False) in content and link + '"' in content and
+                    (f"Class {n} · {label}" if name == "slides.html" else f"Exit Ticket · {label}") in content,
+                    f"Class {n}: inconsistent ticket wording, CLOs or URL in {name}")
         require("essentials" in pages[key + "before.html"].targets, f"Class {n}: missing Essentials")
         recording = json.loads((folder / "narration.json").read_text(encoding="utf-8"))
         for slide in recording["slides"]:

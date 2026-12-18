@@ -4,7 +4,7 @@
  "provider": "Microsoft Edge neural speech (edge-tts)",
  "synthetic_voice": true,
  "captions": "en",
- "total_seconds": 424.4,
+ "total_seconds": 410.3,
  "slides": [
   {
    "n": 1,
@@ -289,7 +289,7 @@
   {
    "n": 11,
    "file": "audio/slide-11.mp3",
-   "duration": 26.544,
+   "duration": 12.4,
    "hold": true,
    "cues": [
     {
@@ -299,17 +299,7 @@
     },
     {
      "s": 6.132,
-     "e": 12.655,
-     "en": "All three stations are on the one page. The steps unlock in the order station one, two, three."
-    },
-    {
-     "s": 12.655,
-     "e": 20.276,
-     "en": "If your group starts at station two or three, work it on paper first, then enter the answers when you reach it."
-    },
-    {
-     "s": 20.276,
-     "e": 26.474,
+     "e": 12.33,
      "en": "The stations take about sixty minutes. Pause the narration now and work through them."
     }
    ]

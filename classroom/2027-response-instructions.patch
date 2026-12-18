@@ -13,6 +13,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroAtom()),
  notes:"First class. Spend one minute on how the course works (slide 6) before Part 1."});
 
+@@ -56,5 +56,5 @@
+ notes:"No marks. The point is to find out who needs the counting rules slowly. Question 4 is the most common confusion in Class 1."});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Count the protons, neutrons and electrons of an atom or a monatomic ion from Z, the mass number A and the charge</li>
+ <li>Read a symbol such as <sup>65</sup>Cu<sup>2+</sup> and tell a subscript in a formula from a charge</li>
 @@ -80,5 +80,5 @@
  <li>Slides marked “D · Python” open the code behind a number when you press D. You can run it in the browser</li>
  <li>The lab page runs on a laptop or a phone. Predict first, then check; the next step opens when you finish</li>
@@ -28,7 +35,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 1</b><p style="margin:8px 0">A silicon atom gains one electron. What changes about its charge, and why is it still silicon?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 1 · CLOs 1, 2</b><p style="margin:8px 0">A silicon atom gains one electron. What changes about its charge, and why is it still silicon? Give the proton and electron counts for Si⁻ (atomic number 14).</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -70,6 +77,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCell()),
  notes:"Class 1 counted particles. Today the question is how atoms hold together, and why that decides whether a material conducts."});
 
+@@ -68,5 +68,5 @@
+ draw:()=>reveal("a1btn","a1ans"), notes:"Question 4 is the bridge to today."});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Describe metallic, covalent and ionic bonding, and say which electrons are free to move in each</li>
+ <li>Use electronegativity differences to classify a bond as nonpolar covalent, polar covalent or ionic</li>
 @@ -153,5 +153,5 @@
  notes:"Si-O is polar covalent, not ionic: SiO2 is a covalent network with partial charges on Si and O."});
 
@@ -85,7 +99,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 2</b><p style="margin:8px 0">Graphite and silicon dioxide both have covalent bonds. Why can graphite carry current along its layers while silicon dioxide insulates a wire?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 2 · CLO 1</b><p style="margin:8px 0">Graphite and silicon dioxide both have covalent bonds. Why can graphite carry current along its layers while silicon dioxide insulates a wire? Relate bonding to mobile electrons and choose a wire coating.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -120,6 +134,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroWafer()),
  notes:"Classes 1 and 2 counted atoms one at a time. Today we count them by weighing."});
 
+@@ -59,5 +59,5 @@
+ draw:()=>reveal("a1btn","a1ans"), notes:"Question 3 returns in Part 2."});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Explain the mole as a count of particles, and use N<sub>A</sub> to convert moles to atoms</li>
+ <li>Calculate a molar mass from a formula and convert mass to moles with n = m/M, with units</li>
 @@ -244,8 +244,9 @@
  <li>Class 4: solutions, concentration and electrolytes. How much CuSO<sub>4</sub> is in a plating bath, and why it conducts</li></ul></div></div>`});
 
@@ -128,7 +149,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 3</b><p style="margin:8px 0">When silicon reacts with excess oxygen to form SiO₂, why does the oxide weigh more than the silicon consumed even though their mole amounts are equal?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 3 · CLOs 1, 2</b><p style="margin:8px 0">When silicon reacts with excess oxygen to form SiO₂, why does the oxide weigh more than the silicon consumed even though their mole amounts are equal? Include the mass of oxide made from 1.00 mol Si.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -163,6 +184,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroBath()),
  notes:"The plating bath is today's running example; Class 10 plates Cu from it."});
 
+@@ -66,5 +66,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Calculate concentration C = n/V with V in liters, and tell the amount of solute from its concentration</li>
+ <li>Plan a dilution with C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub> and fill to the final volume correctly</li>
 @@ -222,8 +222,9 @@
  <li>Class 5: acids, bases, pH and equilibrium</li></ul></div></div>`});
 
@@ -171,7 +199,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 4</b><p style="margin:8px 0">You double the volume of a copper sulfate solution by adding water. What happens to the Cu²⁺ concentration, and why?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 4 · CLOs 1, 2</b><p style="margin:8px 0">You double the volume of a copper sulfate solution by adding water. What happens to the Cu²⁺ concentration, and why? Use 0.100 M as the initial concentration and identify what is conserved.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -206,6 +234,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroWater()),
  notes:"pH is the x-axis of the Pourbaix diagram in Class 13; equilibrium returns in Class 9."});
 
+@@ -62,5 +62,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Calculate pH from [H<sup>+</sup>] and [H<sup>+</sup>] from pH, and compare two solutions by their ratio, not their difference</li>
+ <li>Use K<sub>w</sub> = 1.0 × 10<sup>−14</sup> at 25 °C to find [OH<sup>−</sup>], and say why pure water has pH 7</li>
 @@ -220,8 +220,9 @@
  <li>Optional: PhET <i>pH Scale Basics</i></li><li>Class 6: electronic materials, energy bands and doping of Si</li></ul></div></div>`});
 
@@ -214,7 +249,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 5</b><p style="margin:8px 0">A rinse changes from pH 5 to pH 3. In the dilute model, how does the H⁺ concentration change, and why?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 5 · CLO 2</b><p style="margin:8px 0">A rinse changes from pH 5 to pH 3. In the dilute model, how does the H⁺ concentration change, and why? State the factor and the direction of the change.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -249,6 +284,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroLattice()),
  notes:"Class 2 said Si sits in between and that doping moves it; today is the why and the how much."});
 
+@@ -69,5 +69,5 @@
+ draw:()=>reveal("a1btn","a1ans"), notes:"Question 3 sets up n p = ni²."});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Use band diagrams to tell conductors, semiconductors and insulators apart, and say why a gap alone does not give the conductivity</li>
+ <li>Describe electrons and holes as the two carriers in Si</li>
 @@ -234,8 +234,9 @@
  <li>Class 7: redox reactions and electron balance. Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu at last</li></ul></div></div>`});
 
@@ -257,7 +299,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 6</b><p style="margin:8px 0">Why does adding phosphorus to silicon increase the number of mobile electrons while the crystal stays electrically neutral?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 6 · CLO 1</b><p style="margin:8px 0">Why does adding phosphorus to silicon increase the number of mobile electrons while the crystal stays electrically neutral? Identify the majority carrier and the charge left on the donor.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -292,6 +334,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p></div><div style="flex:0 0 430px">${heroSVG()}</div></div>`,
  notes:"First class of the electrochemistry block. Class 6 moved electrons within a solid; today they move between species."});
 
+@@ -108,5 +108,5 @@
+ draw:()=>reveal("a1btn","a1ans"), notes:"Questions 2 and 3 are the numbers of the beaker problem in Part 2."});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Identify oxidation and reduction as loss and gain of electrons, and name the oxidizing and reducing agents</li>
+ <li>Assign oxidation numbers with four rules</li>
 @@ -304,8 +304,9 @@
  <li>Class 8: cells and batteries. The same two half-reactions, at two electrodes joined by a wire</li></ul></div></div>`});
 
@@ -300,7 +349,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 7</b><p style="margin:8px 0">Each Al atom releases three electrons and each Cu²⁺ ion gains two. How many Cu atoms can two Al atoms produce, and why?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 7 · CLOs 1, 2</b><p style="margin:8px 0">Each Al atom releases three electrons and each Cu²⁺ ion gains two. How many Cu atoms can two Al atoms produce, and why? Show how many electrons are transferred.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -335,6 +384,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCell()),
  notes:"Class 7 ran Zn + Cu2+ in one beaker. Today the same reaction runs in two half-cells, and the electrons do work on the way."});
 
+@@ -82,5 +82,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Name the anode and cathode of a cell from the reaction at each electrode</li>
+ <li>Trace the electrons through the outer circuit and the ions through the electrolyte</li>
 @@ -230,8 +230,9 @@
  <li>Class 9: cell potentials and the Nernst equation. Where the 1.10 V of the Daniell cell comes from</li></ul></div></div>`});
 
@@ -343,7 +399,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 8</b><p style="margin:8px 0">Why must a lithium-ion battery separator let ions pass while blocking electrons during discharge?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 8 · CLO 1</b><p style="margin:8px 0">Why must a lithium-ion battery separator let ions pass while blocking electrons during discharge? Trace the electron path through the load.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -378,6 +434,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroVolt()),
  notes:"Class 7 gave the order of metals; Class 8 the paths. Today the order becomes numbers in volts."});
 
+@@ -49,5 +49,5 @@
+ draw:()=>reveal("a1btn","a1ans"), notes:"Question 4 is the only math the Nernst equation needs today."});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Read a table of standard reduction potentials, and say what the hydrogen reference means</li>
+ <li>Calculate E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>, and say whether a reaction goes</li>
 @@ -209,8 +209,9 @@
  <li>Class 10: Faraday's law and battery capacity. How much Cu a current deposits, and what Ah and Wh mean</li></ul></div></div>`});
 
@@ -386,7 +449,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 9</b><p style="margin:8px 0">For Zn + Cu²⁺ → Zn²⁺ + Cu, what happens to the cell voltage if [Cu²⁺] falls while [Zn²⁺] and temperature stay fixed? Use Q to explain.</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 9 · CLOs 1, 2</b><p style="margin:8px 0">For Zn + Cu²⁺ → Zn²⁺ + Cu, what happens to the cell voltage if [Cu²⁺] falls while [Zn²⁺] and temperature stay fixed? Use Q to explain. Estimate the voltage shift for a tenfold decrease at 25 °C.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -421,6 +484,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroPlate()),
  notes:"Class 7 counted electrons; Class 9 introduced F. Today the two meet."});
 
+@@ -56,5 +56,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Use Faraday’s law to go from current and time to moles, mass and thickness of metal plated</li>
+ <li>Explain current efficiency, and include it in a calculation</li>
 @@ -194,8 +194,9 @@
  <li>Class 11: the electric double layer and supercapacitors. Charge stored at a surface, without a reaction</li></ul></div></div>`});
 
@@ -429,7 +499,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 10</b><p style="margin:8px 0">If the copper plating area doubles at the same total current, time and current efficiency, what happens to the average copper thickness, and why?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 10 · CLOs 1, 2</b><p style="margin:8px 0">If the copper plating area doubles at the same total current, time and current efficiency, what happens to the average copper thickness, and why? Compare the mass and thickness ratios.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -464,6 +534,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroDL()),
  notes:"Classes 7 to 10 moved electrons across an interface by reaction. Today nothing crosses."});
 
+@@ -57,5 +57,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Describe the electric double layer, and say how it stores charge without a reaction</li>
+ <li>Explain with C = εA/d why a double layer on porous carbon holds so much charge</li>
 @@ -216,8 +216,9 @@
  <li>Class 12: electrode kinetics and mass transport. Why a reaction needs extra voltage to run fast, and where the limit is</li></ul></div></div>`});
 
@@ -472,7 +549,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 11</b><p style="margin:8px 0">At fixed capacitance, what happens to the energy stored in an ideal supercapacitor if its voltage doubles within the safe range? Explain why.</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 11 · CLOs 1, 2</b><p style="margin:8px 0">At fixed capacitance, what happens to the energy stored in an ideal supercapacitor if its voltage doubles within the safe range? Explain why. Use the energy formula and contrast charge storage with a metal-ion battery.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -507,6 +584,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroElectrode()),
  notes:"Class 9 said whether a reaction can go; today, how fast it goes, and what limits it."});
 
+@@ -57,5 +57,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2, 3", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Explain current density as a reaction rate, and overpotential as the extra voltage that drives it</li>
+ <li>Explain the exchange current density, and tell a fast electrode from a slow one</li>
 @@ -208,8 +208,9 @@
  <li>Class 13: the Cu Pourbaix diagram. Which form of Cu is stable at each pH and potential</li></ul></div></div>`});
 
@@ -515,7 +599,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 12</b><p style="margin:8px 0">Stirring raises the limiting current for copper deposition. What changes near the electrode to make this possible?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 12 · CLOs 1, 3</b><p style="margin:8px 0">Stirring raises the limiting current for copper deposition. What changes near the electrode to make this possible? Relate this to uneven plating and name a measurement to test the effect of stirring.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -550,6 +634,13 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCu()),
  notes:"The Nernst equation of Class 9 with pH added, for the metal of every interconnect."});
 
+@@ -70,5 +70,5 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2, 3", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Read the axes and regions of a Pourbaix diagram</li>
+ <li>Explain the three kinds of boundary line: horizontal, vertical and sloped</li>
 @@ -198,8 +198,9 @@
  <li>Class 14: review in three stations. Bring your Lab 6, 10 and 11 answers; you will use those numbers again</li></ul></div></div>`});
 
@@ -558,7 +649,7 @@
 -<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 13</b><p style="margin:8px 0">A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime?</p></div>
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 13 · CLOs 1, 3</b><p style="margin:8px 0">A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime? Suggest a potential change to reduce Cu loss and a measurement to test it.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -593,13 +684,42 @@
 +<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroReview()),
  notes:"Last class of this half. Today the Exit Ticket form also asks about the whole course, once."});
 
-@@ -33,5 +33,5 @@
- <tr><td>Station 2</td><td>Cu deposition (Classes 9, 10, 13)</td><td class="n">20</td></tr>
+@@ -31,7 +31,7 @@
+ <tr><td></td><td>The course on one page, and how the stations work</td><td class="n">10</td></tr>
+ <tr><td>Station 1</td><td>Materials and doping (Classes 1, 2, 6)</td><td class="n">20</td></tr>
+-<tr><td>Station 2</td><td>Cu deposition (Classes 9, 10, 13)</td><td class="n">20</td></tr>
++<tr><td>Station 2</td><td>Cu deposition (Classes 9, 10, 12, 13)</td><td class="n">20</td></tr>
  <tr><td>Station 3</td><td>A supercapacitor or a battery (Classes 10, 11)</td><td class="n">20</td></tr>
 -<tr><td></td><td>Exit Ticket, and feedback on the whole course</td><td class="n">15</td></tr>
 +<tr><td></td><td>Exit Ticket and course feedback</td><td class="n">15</td></tr>
  <tr><td></td><td><b>Total</b></td><td class="n"><b>90</b></td></tr></table>
  <p class="note">Studying on your own: the narration takes about 7 minutes. Then work through the three stations in Lab 14.</p></div></div>`});
+@@ -47,9 +47,9 @@
+ draw:()=>reveal("a1btn","a1ans")});
+
+-S.push({kicker:"Learning outcomes", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
++S.push({kicker:"Learning outcomes · CLOs 1, 2, 3", title:"By the end of today you can", html:()=>`<div class="body"><div class="col"><ul class="b sm">
+ <li>Choose materials for a chip, and calculate the carriers and resistivity of doped Si</li>
+ <li>Calculate the mass and thickness of Cu plated, and its electrode potential, and say which form of Cu is stable in the bath</li>
+ <li>Choose a supercapacitor or a battery for a load from its energy and power</li>
+-<li>Link each answer to the class it came from</li></ul></div></div>`});
++<li>Link each result to its class. Diagnose uneven plating and propose a test</li></ul></div></div>`});
+
+ S.push({kicker:"The course on one page", title:"Three blocks, one chip", html:()=>`<div class="body"><div class="col"><table class="t" style="font-size:17px">
+@@ -82,5 +82,5 @@
+ <tr><td>Charge</td><td class="n">${s.Q.toFixed(1)} C</td></tr><tr><td>Mass of Cu</td><td class="n">${s.m_mg.toFixed(2)} mg</td></tr>
+ <tr><td>Thickness</td><td class="n">${s.h_um.toFixed(3)} µm</td></tr><tr><td>E(Cu<sup>2+</sup>/Cu) at 0.010 M</td><td class="n">${s.E_001.toFixed(4)} V</td></tr>
+-<tr><td>Stable form in an acid bath (pH 1, +0.5 V)</td><td class="n">Cu<sup>2+</sup></td></tr></table></div>
++<tr><td>Class map at pH 1, +0.50 V vs SHE</td><td class="n">Cu<sup>2+</sup></td></tr></table></div>
+ <div class="col"><ul class="b sm"><li>Classes 9, 10 and 13</li><li>Q = It; m = εQM/(zF); h = m/(ρA); E = E° + (0.0592/2) log c</li><li>Then: what would you change to plate twice as thick?</li></ul><div class="ctrl" style="margin-top:12px"><button id="s2btn">Show answers</button></div></div></div>`},
+ draw:()=>hideCol("s2t", "s2btn"),
+@@ -125,5 +125,5 @@
+
+ S.push({kicker:"Lab 14 · 60 minutes", title:"Review stations", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Station 1: materials and doping</li><li>Station 2: Cu deposition</li><li>Station 3: a supercapacitor or a battery</li><li>Finish with one EXPLAIN step that links the three</li></ul></div>
++<li>Station 1: materials and doping</li><li>Station 2: Cu deposition and a check on uneven plating</li><li>Station 3: a supercapacitor or a battery</li><li>Finish with one EXPLAIN step that links the three</li></ul></div>
+ <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_LAB__</div><a href="lab.html" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the lab page</a></div></div></div>`,
+ notes:"Rotate groups every 20 minutes. The lab page holds all three stations; groups can start at any of them."});
 @@ -142,8 +142,9 @@
  <li>Keep your lab answer files: they hold the numbers you will need again</li></ul></div></div>`});
 
@@ -608,7 +728,7 @@
 -<li>Feedback on today, then on the whole course: this is the only time the form asks about the course as a whole</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
 -<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
-+S.push({kicker:"Exit Ticket and course feedback · 15 minutes", title:"Exit Ticket and course feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 14</b><p style="margin:8px 0">A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery.</p></div>
++S.push({kicker:"Exit Ticket and course feedback · 15 minutes", title:"Exit Ticket and course feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:23px;line-height:1.3;margin-bottom:15px"><b>Class 14 · CLOs 1, 2</b><p style="margin:8px 0">A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery. Calculate the energy needed and check both power limits.</p></div>
 +<ul class="b sm">
 +<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
 +<li>Answer in your own words in one or two sentences.</li>
@@ -624,7 +744,13 @@
 + "Today's anonymous feedback also asks about the whole course."],
  # 2 Plan
  ["Here is the plan for today.",
-@@ -76,6 +76,7 @@
+@@ -62,5 +62,4 @@
+ # 11 Lab 14
+ ["Now it is time for Lab 14. Scan the code or open the lab page.",
+- "All three stations are on the one page. The steps unlock in the order station one, two, three. If your group starts at station two or three, work it on paper first, then enter the answers when you reach it.",
+  "The stations take about sixty minutes. Pause the narration now and work through them."],
+ # 12 Summary
+@@ -76,6 +75,7 @@
   "Keep your lab answer files. They hold the numbers you will need again."],
  # 14 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 14.",

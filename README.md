@@ -31,7 +31,9 @@ The QR assets are generated from the class prompts in `content/course-data.json`
 
 ## Semester 2/2026 source updates
 
-The source patch for the Semester 2/2026 slide and narration instructions is in `classroom/2027-response-instructions.patch`. The updated recordings use the same synthetic voice. Keep the question for each class identical in the slide, lab, Pages form and `portal/lib/exit-ticket-edition.ts`. The production server validates the displayed prompt against its own copy before saving.
+The source patch for the Semester 2/2026 slide and narration instructions is in `classroom/2027-response-instructions.patch`. The updated recordings use the same synthetic voice. Keep the main question for each class identical in the slide, lab, Pages form and `portal/lib/exit-ticket-edition.ts`. The production server validates the main question against its own copy before saving. Each Pages ticket adds a class-specific instruction from `ticketCues`. Students answer both parts in one response. The portal and its CSV retain the main question and the student's own response. Use the linked CLO map for the full prompt when reviewing answers.
+
+For a curriculum update, use the semester source's `tools/alignment.json` to align the class pages, lab Explain prompts, slides, ticket instructions, student syllabus and map. Keep the full teaching plan, review materials and response records outside this repository. The public pre-midterm syllabus and CLO map are linked from `start.html`. The Pages checks compare the full ticket wording and CLO labels across the public materials.
 
 The reviewed portal source changes are in `portal/`, outside the Pages artifact. They apply to the authenticated Sites project at baseline `50873dfea9cf6d33b80884e1238abaaf5a71a242`. The QR images and slide downloads are shared from `public/`. Apply these changes alongside the existing portal migrations, then build and test with the Sites workflow.
 
