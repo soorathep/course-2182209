@@ -1,4 +1,4 @@
-"""Class 10 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 10 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Faraday's law for Cu electroplating, and battery capacity and energy. Every number on the
 Class 10 slides and in Lab 10 comes from this module.

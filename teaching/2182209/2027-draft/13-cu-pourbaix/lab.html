@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -71,8 +79,16 @@ button.ghost.on{background:var(--teal);color:#fff}
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 13 · Lab</div><h1>Reading a Pourbaix diagram</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 13 · Lab</div><h1>Reading a Pourbaix diagram</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
 <p>You read a Pourbaix diagram for Cu in water: which form of Cu is stable at a given pH and potential, where the boundaries lie at pH 9, and what the diagram cannot tell you. Write each prediction before you look; the next step stays locked until you do. After two tries the expected answer is shown.</p>
@@ -116,22 +132,32 @@ button.ghost.on{background:var(--teal);color:#fff}
 <div class="step" data-step="4a"><span class="tag e">EXPLAIN</span>A polishing slurry runs at pH 9. Explain to a classmate what the diagram says about Cu as the potential rises, why the boundaries slope, and what the diagram cannot tell the process engineer. Use numbers from this lab.
  <textarea id="e5"></textarea><button data-save="4a">Save</button></div>
 </section>
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 13</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="pourbaix_lab.py">pourbaix_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 13 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 13</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="pourbaix_lab.py">pourbaix_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 13 Exit Ticket</h2>
+<p class="prompt">A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime?</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=13" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=13#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"box":[0.0,14.0,-0.6,1.2],"c":1e-06,"regions":{"Cu":[[0.0,-0.6],[14.0,-0.6],[14.0,-0.3561],[5.2425,0.162],[0.0,0.162]],"Cu2+":[[6.6703,1.2],[0.0,1.2],[0.0,0.162],[5.2425,0.162],[6.6703,0.2464]],"Cu2O":[[14.0,-0.3561],[14.0,-0.1872],[6.6703,0.2464],[5.2425,0.162]],"CuO":[[14.0,-0.1872],[14.0,1.2],[6.6703,1.2],[6.6703,0.2464]]},"lines":{"Cu2+/Cu":{"e0":0.16195178219706605,"m":0.0},"Cu2O/Cu":{"e0":0.47209248285893757,"m":-0.059159349685721514},"CuO/Cu2O":{"e0":0.6410300782618066,"m":-0.059159349685721514},"Cu2+/Cu2O":{"e0":-0.14818891846480542,"m":0.059159349685721514},"CuO/Cu2+":{"pH":6.670281205923186}},"slope":0.059159349685721514,"water":{"H2":{"e0":0.0,"m":-0.059159349685721514},"O2":{"e0":1.229,"m":-0.059159349685721514}},"fab":[{"k":"Acid Cu plating bath","pH":1.0,"E":0.5,"sp":"Cu2+"},{"k":"Neutral rinse water with air","pH":7.0,"E":0.8,"sp":"CuO"},{"k":"Alkaline slurry, mild oxidizer","pH":9.0,"E":0.3,"sp":"CuO"},{"k":"Under a cathodic potential","pH":7.0,"E":-0.4,"sp":"Cu"}]},"lab":{"points":{"A":{"pH":4.0,"E":-0.1,"sp":"Cu"},"B":{"pH":3.0,"E":0.5,"sp":"Cu2+"},"C":{"pH":9.0,"E":0.05,"sp":"Cu2O"},"D":{"pH":9.0,"E":0.4,"sp":"CuO"}},"pH9":{"Cu_to_Cu2O":-0.060341664312556054,"Cu2O_to_CuO":0.10859593109031296},"scan9":[{"E":-0.3,"sp":"Cu"},{"E":-0.25,"sp":"Cu"},{"E":-0.2,"sp":"Cu"},{"E":-0.15,"sp":"Cu"},{"E":-0.1,"sp":"Cu"},{"E":-0.05,"sp":"Cu2O"},{"E":0.0,"sp":"Cu2O"},{"E":0.05,"sp":"Cu2O"},{"E":0.1,"sp":"Cu2O"},{"E":0.15,"sp":"CuO"},{"E":0.2,"sp":"CuO"},{"E":0.25,"sp":"CuO"},{"E":0.3,"sp":"CuO"},{"E":0.35,"sp":"CuO"},{"E":0.4,"sp":"CuO"},{"E":0.45,"sp":"CuO"},{"E":0.5,"sp":"CuO"},{"E":0.55,"sp":"CuO"},{"E":0.6,"sp":"CuO"}],"pH_CuO_Cu2":6.670281205923186,"E_Cu2_Cu":0.16195178219706605}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=13";
 const KEY="lab13-2027-v1";
 const ORDER=["1a", "1b", "2a", "3a", "3b", "4a"];
 const SAVES={"1a": {"radio": "p1"}, "4a": {"text": "e5"}};
@@ -144,7 +170,6 @@ try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const L=R.lab;
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -187,8 +212,7 @@ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=b.da
  markDone(id)});
 document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;const ok=CHECKS[id]();if(ok)markDone(id);else save()});
 function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?",v=id=>ST[id]||"?";$("sum").textContent=SUMMARY(v,sel).join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 Object.values(SAVES).forEach(sv=>{if(sv.radio&&ST[sv.radio]){const r=document.querySelector(`input[name="${sv.radio}"][value="${ST[sv.radio]}"]`);if(r)r.checked=true}});
 RESTORE.forEach(id=>{if(ST[id]!=null&&$(id))$(id).value=ST[id]});

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>2182209 · Class 13 · Before class · The Cu Pourbaix diagram</title><style>
+<meta name="robots" content="noindex"><title>2182209 · Semester 2/2026 · Class 13 · Before class · The Cu Pourbaix diagram</title><style>
 :root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -48,10 +48,28 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 .q{margin:12px 0 4px;font-weight:600}.key{background:#fdf6e9;border-left:4px solid var(--amber);border-radius:6px;padding:8px 12px;margin:10px 0}
 .time{float:right;font-size:13px;color:var(--slate);font-weight:400}.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px}
 .answers-note{font-size:14px;color:var(--slate)}
+#essentials{border-top:4px solid var(--teal);break-inside:avoid}
+#essentials h3{margin-top:10px}
+@media screen and (max-width:640px){
+  header h1{font-size:25px}
+  .card{padding:14px;overflow-wrap:anywhere}
+  table{display:block;overflow-x:auto;white-space:normal}
+  th,td{min-width:72px;overflow-wrap:normal}
+  .time{float:none;display:block}
+  .nav a{padding:5px 0;font-size:16px}
+}
 @page{size:A4;margin:14mm 12mm}
-@media print{.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+@media print{body{font-size:15px;line-height:1.42}#full-notes{break-before:page}.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head>
-<body><main><header><div class="kicker">2182209 · Class 13 · Before class</div><h1>The Cu Pourbaix diagram</h1><div class="sub">About 30 minutes. Read it before Class 13, try the questions, and bring what is still unclear.</div><div class="nav"><a href="class13-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div></header>
+<body><main><header><div class="kicker">2182209 · Semester 2/2026 · Class 13 · Before class</div><h1>The Cu Pourbaix diagram</h1><div class="sub">Start with the 5–10 minute warm-up for Class 13. Allow about 30 minutes for the full notes. Bring one question to class.</div><nav class="nav"><a href="../start.html">Start Here</a><a href="../">All classes</a><a href="#full-notes">Jump to full notes</a></nav><div class="nav"><a href="class13-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div><p class="note nav">For larger slides, turn your phone sideways or use a larger screen.</p></header>
+
+    <section id="essentials" class="card">
+      <h2>Before Class Essentials <span class="time">5–10 min</span></h2>
+      <h3>Read a boundary on a copper stability map</h3><p>A Pourbaix diagram plots pH horizontally and electrode potential vertically. A boundary separates two forms of copper with equal stability. Follow the axes to a point and read the region label. The map describes equilibrium stability. Reaction speed requires other information.</p>
+      <div class="key"><b>Worked example</b><p>On the acidic part of the class map at [Cu²⁺] = 10⁻⁶ M, the Cu²⁺/Cu boundary is about +0.16 V relative to the standard hydrogen electrode. At pH 2 and +0.10 V, the point lies below that line. The lower potential favors reduced copper metal.</p></div>
+      <h3>Try it yourself</h3><p>Keep pH at 2 and raise the potential to +0.25 V on the same scale. Which way do you move on the map? Which form of copper is favored? Can you determine the time needed to dissolve a wire?</p><details><summary>Check your reasoning</summary><p>Move straight up across the +0.16 V boundary. Dissolved Cu²⁺ is now favored. To estimate a dissolution time, you also need the reaction rate and the amount of copper in the wire.</p></details>
+    </section>
+    <h2 id="full-notes">Full notes</h2>
 <section class="card"><div class="hd"><h2>The question for Class 13 <span class='time'>3 min</span></h2><p>A Cu wire meets many liquids during chip making: an acid plating bath, rinse water with air in it, an alkaline polishing slurry. In each one, Cu might stay as metal, dissolve as Cu<sup>2+</sup>, or grow an oxide. Class 13 puts all of these cases on one map, drawn from the Nernst equation of Class 9 with pH from Class 5.</p></div></section><section class="card"><div class="hd"><h2>The four forms of Cu <span class='time'>5 min</span></h2><table><tr><th>Form</th><th>Oxidation number of Cu (Class 7)</th><th>State</th></tr>
 <tr><td>Cu</td><td>0</td><td>metal</td></tr>
 <tr><td>Cu<sub>2</sub>O</td><td>+1</td><td>solid oxide (red-brown)</td></tr>
@@ -72,5 +90,5 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <p class="q">6. Does a negative ΔG tell you how fast a reaction goes? (Classes 9 and 12)</p><details><summary>Answer</summary>No: it says whether, not how fast. The same will hold for the diagram.</details>
 <p>If you got 5 or 6 right, you are ready. If not, reread the section on the two axes.</p></section><section class="card"><div class="hd"><h2>Words to know</h2><p><b>Pourbaix diagram</b> · <b>stability region</b> · <b>water lines</b> (H<sub>2</sub> and O<sub>2</sub>) · <b>immunity, corrosion, passivation</b> · <b>CMP</b> (chemical-mechanical planarization).</p>
 <p>Want more? OpenStax <i>Chemistry 2e</i>, Section 17.6 (Corrosion), free online.</p></div></section>
-<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · draft for 2027</p>
+<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · Semester 2/2026</p>
 </main></body></html>

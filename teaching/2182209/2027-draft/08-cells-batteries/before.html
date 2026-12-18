@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>2182209 · Class 8 · Before class · Cells and batteries</title><style>
+<meta name="robots" content="noindex"><title>2182209 · Semester 2/2026 · Class 8 · Before class · Cells and batteries</title><style>
 :root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -48,10 +48,28 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 .q{margin:12px 0 4px;font-weight:600}.key{background:#fdf6e9;border-left:4px solid var(--amber);border-radius:6px;padding:8px 12px;margin:10px 0}
 .time{float:right;font-size:13px;color:var(--slate);font-weight:400}.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px}
 .answers-note{font-size:14px;color:var(--slate)}
+#essentials{border-top:4px solid var(--teal);break-inside:avoid}
+#essentials h3{margin-top:10px}
+@media screen and (max-width:640px){
+  header h1{font-size:25px}
+  .card{padding:14px;overflow-wrap:anywhere}
+  table{display:block;overflow-x:auto;white-space:normal}
+  th,td{min-width:72px;overflow-wrap:normal}
+  .time{float:none;display:block}
+  .nav a{padding:5px 0;font-size:16px}
+}
 @page{size:A4;margin:14mm 12mm}
-@media print{.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+@media print{body{font-size:15px;line-height:1.42}#full-notes{break-before:page}.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head>
-<body><main><header><div class="kicker">2182209 · Class 8 · Before class</div><h1>Cells and batteries</h1><div class="sub">About 30 minutes. Read it before Class 8, try the questions, and bring what is still unclear.</div><div class="nav"><a href="class08-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div></header>
+<body><main><header><div class="kicker">2182209 · Semester 2/2026 · Class 8 · Before class</div><h1>Cells and batteries</h1><div class="sub">Start with the 5–10 minute warm-up for Class 8. Allow about 30 minutes for the full notes. Bring one question to class.</div><nav class="nav"><a href="../start.html">Start Here</a><a href="../">All classes</a><a href="#full-notes">Jump to full notes</a></nav><div class="nav"><a href="class08-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div><p class="note nav">For larger slides, turn your phone sideways or use a larger screen.</p></header>
+
+    <section id="essentials" class="card">
+      <h2>Before Class Essentials <span class="time">5–10 min</span></h2>
+      <h3>Trace two paths through a discharging cell</h3><p>Draw the external wire above the cell and the electrolyte inside it. Electrons travel through the wire from the electrode where oxidation occurs to the electrode where reduction occurs. Ions move inside the cell to keep charge balanced.</p>
+      <div class="key"><b>Worked example</b><p>In a zinc–copper cell, Zn → Zn²⁺ + 2e⁻ supplies electrons to the wire. Cu²⁺ + 2e⁻ → Cu consumes them at the other end. Negative ions from the salt bridge move toward the zinc side as positive zinc ions build up.</p></div>
+      <h3>Try it yourself</h3><p>In a discharging lithium-ion cell, the negative electrode releases Li⁺ and electrons. Draw a path for each to the positive electrode. What happens to sustained current if the separator blocks all ions?</p><details><summary>Check your reasoning</summary><p>Electrons pass through the external load. Li⁺ moves through electrolyte in the pores of the separator. Blocking the ion path lets charge build up on each side, so the cell soon stops delivering current even if the wire remains connected.</p></details>
+    </section>
+    <h2 id="full-notes">Full notes</h2>
 <section class="card"><div class="hd"><h2>The question for Class 8 <span class='time'>3 min</span></h2><p>In Class 7, Zn gave its electrons straight to Cu<sup>2+</sup> in one beaker, and the energy was lost as a little heat. If the two half-reactions happen in two separate places joined by a wire, the electrons must travel through the wire and can light a bulb or run a phone. That arrangement is an electrochemical <b>cell</b>, and a battery is one or more cells.</p></div></section><section class="card"><div class="hd"><h2>Two electrodes, two paths <span class='time'>7 min</span></h2><p>A cell has two <b>electrodes</b> (electron conductors, such as metal strips) in contact with an <b>electrolyte</b> (an ion conductor, such as a salt solution, Class 4).</p>
 </div><div class="key"><b>Anode</b>: where oxidation happens. <b>Cathode</b>: where reduction happens.</div>
 <p>In the <b>Daniell cell</b>, a Zn strip sits in ZnSO<sub>4</sub> and a Cu strip in CuSO<sub>4</sub>:</p>
@@ -66,5 +84,5 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <p class="q">6. Is Cu electroplating a galvanic or an electrolytic cell?</p><details><summary>Answer</summary>Electrolytic: a power supply drives it.</details>
 <p>If you got 5 or 6 right, you are ready. If not, reread the section on the two paths.</p></section><section class="card"><div class="hd"><h2>Words to know</h2><p><b>cell, battery</b> · <b>electrode, electrolyte</b> · <b>anode, cathode</b> · <b>salt bridge, separator</b> · <b>cell notation</b> · <b>galvanic, electrolytic</b> · <b>discharge, charge</b>.</p>
 <p>Want more? OpenStax <i>Chemistry 2e</i>, Section 17.2 (Galvanic cells), free online.</p></div></section>
-<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · draft for 2027</p>
+<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · Semester 2/2026</p>
 </main></body></html>

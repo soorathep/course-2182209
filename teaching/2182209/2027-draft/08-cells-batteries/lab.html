@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -71,8 +79,16 @@ button.ghost.on{background:var(--teal);color:#fff}
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 8 · Lab</div><h1>Following electrons and ions in a cell</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 8 · Lab</div><h1>Following electrons and ions in a cell</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
 <p>You follow the electrons and the ions in three cells: the Daniell cell, a Li-ion cell in discharge and in charge, and a zinc-air cell. Write each prediction before you look; the next step stays locked until you do. After two tries the expected value is shown.</p>
@@ -124,22 +140,32 @@ button.ghost.on{background:var(--teal);color:#fff}
 <div class="step" data-step="4a"><span class="tag e">EXPLAIN</span>Explain to a classmate why a cell needs both a wire and an electrolyte, and why the LiCoO<sub>2</sub> electrode is the cathode in discharge but the anode in charge. Use numbers from this lab.
  <textarea id="e5"></textarea><button data-save="4a">Save</button></div>
 </section>
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 8</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="cell_lab.py">cell_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 8 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 8</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="cell_lab.py">cell_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 8 Exit Ticket</h2>
+<p class="prompt">Why must a lithium-ion battery separator let ions pass while blocking electrons during discharge?</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=8" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=8#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"cells":{"daniell":{"name":"Daniell cell","neg":"Zn","pos":"Cu","electrolyte":"salt bridge (KNO3)","neg_rx":["Zn \u2192 Zn2+ + 2e\u2212",2],"pos_rx":["Cu2+ + 2e\u2212 \u2192 Cu",2],"cation":"K+","anion":"NO3\u2212","rechargeable":false},"liion":{"name":"Li-ion","neg":"graphite","pos":"LiCoO2","electrolyte":"Li+ in an organic solvent","neg_rx":["LiC6 \u2192 C6 + Li+ + e\u2212",1],"pos_rx":["CoO2 + Li+ + e\u2212 \u2192 LiCoO2",1],"cation":"Li+","anion":"PF6\u2212","rechargeable":true},"znair":{"name":"zinc-air","neg":"Zn","pos":"air electrode","electrolyte":"KOH(aq)","neg_rx":["Zn + 2OH\u2212 \u2192 ZnO + H2O + 2e\u2212",2],"pos_rx":["O2 + 2H2O + 4e\u2212 \u2192 4OH\u2212",4],"cation":"K+","anion":"OH\u2212","rechargeable":false}},"paths":{"daniell_discharge":{"cell":"daniell","mode":"discharge","anode":"Zn","cathode":"Cu","anode_sign":"negative","e_from":"Zn","e_to":"Cu","cation_to":"Cu","anion_to":"Zn","supply":false},"liion_discharge":{"cell":"liion","mode":"discharge","anode":"graphite","cathode":"LiCoO2","anode_sign":"negative","e_from":"graphite","e_to":"LiCoO2","cation_to":"LiCoO2","anion_to":"graphite","supply":false},"liion_charge":{"cell":"liion","mode":"charge","anode":"LiCoO2","cathode":"graphite","anode_sign":"positive","e_from":"LiCoO2","e_to":"graphite","cation_to":"graphite","anion_to":"LiCoO2","supply":true},"znair_discharge":{"cell":"znair","mode":"discharge","anode":"Zn","cathode":"air electrode","anode_sign":"negative","e_from":"Zn","e_to":"air electrode","cation_to":"air electrode","anion_to":"Zn","supply":false}},"bridge":{"e_mol":0.02,"zn2_added":0.01,"cu2_removed":0.01,"anion_to_zn":0.02,"cation_to_cu":0.02},"co":{"CoO2":4,"LiCoO2":3},"znair":{"zn":2,"o2":1,"e":4},"zn_table":[{"m_zn":0.5,"n_zn":0.0076475986540226375,"m_o2":0.12235393086570819,"m_zno":0.6223539308657081,"e_mol":0.015295197308045275},{"m_zn":1.0,"n_zn":0.015295197308045275,"m_o2":0.24470786173141637,"m_zno":1.2447078617314162,"e_mol":0.03059039461609055},{"m_zn":1.5,"n_zn":0.022942795962067913,"m_o2":0.36706179259712457,"m_zno":1.8670617925971245,"e_mol":0.04588559192413583},{"m_zn":2.0,"n_zn":0.03059039461609055,"m_o2":0.48941572346283274,"m_zno":2.4894157234628325,"e_mol":0.0611807892321811},{"m_zn":2.5,"n_zn":0.03823799327011319,"m_o2":0.6117696543285409,"m_zno":3.1117696543285405,"e_mol":0.07647598654022637},{"m_zn":3.0,"n_zn":0.04588559192413583,"m_o2":0.7341235851942491,"m_zno":3.734123585194249,"e_mol":0.09177118384827165},{"m_zn":3.5,"n_zn":0.05353319057815846,"m_o2":0.8564775160599573,"m_zno":4.3564775160599565,"e_mol":0.10706638115631692},{"m_zn":4.0,"n_zn":0.0611807892321811,"m_o2":0.9788314469256655,"m_zno":4.978831446925665,"e_mol":0.1223615784643622},{"m_zn":4.5,"n_zn":0.06882838788620374,"m_o2":1.1011853777913736,"m_zno":5.601185377791373,"e_mol":0.13765677577240748},{"m_zn":5.0,"n_zn":0.07647598654022637,"m_o2":1.2235393086570818,"m_zno":6.223539308657081,"e_mol":0.15295197308045275}],"molar":{"Zn":65.38,"O":15.999,"Cu":63.546,"O2":31.998,"ZnO":81.37899999999999},"e_daniell_preview":1.1},"lab":{"daniell":{"cell":"daniell","mode":"discharge","anode":"Zn","cathode":"Cu","anode_sign":"negative","e_from":"Zn","e_to":"Cu","cation_to":"Cu","anion_to":"Zn","supply":false},"li_dis":{"cell":"liion","mode":"discharge","anode":"graphite","cathode":"LiCoO2","anode_sign":"negative","e_from":"graphite","e_to":"LiCoO2","cation_to":"LiCoO2","anion_to":"graphite","supply":false},"li_chg":{"cell":"liion","mode":"charge","anode":"LiCoO2","cathode":"graphite","anode_sign":"positive","e_from":"LiCoO2","e_to":"graphite","cation_to":"graphite","anion_to":"LiCoO2","supply":true},"co":{"CoO2":4,"LiCoO2":3},"znair":{"zn":2,"o2":1,"e":4},"zn1":{"m_zn":1.0,"n_zn":0.015295197308045275,"m_o2":0.24470786173141637,"m_zno":1.2447078617314162,"e_mol":0.03059039461609055}}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=8";
 const KEY="lab8-2027-v1";
 const ORDER=["1a", "1b", "2a", "2b", "3a", "3b", "4a"];
 const SAVES={"1a": {"radio": "p1"}, "4a": {"text": "e5"}};
@@ -152,7 +178,6 @@ try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const L=R.lab;
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -193,8 +218,7 @@ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=b.da
  markDone(id)});
 document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;const ok=CHECKS[id]();if(ok)markDone(id);else save()});
 function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?",v=id=>ST[id]||"?";$("sum").textContent=SUMMARY(v,sel).join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 Object.values(SAVES).forEach(sv=>{if(sv.radio&&ST[sv.radio]){const r=document.querySelector(`input[name="${sv.radio}"][value="${ST[sv.radio]}"]`);if(r)r.checked=true}});
 RESTORE.forEach(id=>{if(ST[id]!=null&&$(id))$(id).value=ST[id]});

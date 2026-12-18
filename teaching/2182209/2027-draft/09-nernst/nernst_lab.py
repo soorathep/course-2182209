@@ -1,4 +1,4 @@
-"""Class 9 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 9 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Standard potentials, cell potential, Gibbs energy and the Nernst equation at 25 degC.
 Every number on the Class 9 slides and in Lab 9 comes from this module.

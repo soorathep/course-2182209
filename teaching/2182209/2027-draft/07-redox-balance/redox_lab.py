@@ -1,4 +1,4 @@
-"""Class 7 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 7 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Redox reactions and electron balance. Every number on the Class 7 slides and in Lab 7
 comes from this module.

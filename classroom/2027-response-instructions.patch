@@ -1,349 +1,637 @@
 --- a/sessions/01-atoms-ions/slides_s01.js
 +++ b/sessions/01-atoms-ions/slides_s01.js
-@@ -79,7 +79,7 @@
- <li>The slides have a narrated version with captions. Use it when you miss a class or want to review</li>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 1 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 1 · Atoms, ions and the materials of a chip · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 1 · Atoms, ions and the materials of a chip · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -29,5 +29,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 1 · Lab 1</p><h1 style="font-size:54px">Atoms, ions and the materials of a chip</h1>
+ <div class="sub">What an atom is made of, how an ion differs from an atom, and why a chip needs Si, SiO<sub>2</sub> and Cu</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroAtom()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroAtom()),
+ notes:"First class. Spend one minute on how the course works (slide 6) before Part 1."});
+
+@@ -80,5 +80,5 @@
  <li>Slides marked “D · Python” open the code behind a number when you press D. You can run it in the browser</li>
  <li>The lab page runs on a laptop or a phone. Predict first, then check; the next step opens when you finish</li>
 -<li>Hand in the lab's answer file in myCourseVille. The Exit Ticket and feedback form is anonymous</li></ul></div>
 +<li>Hand in the lab's answer file in myCourseVille. The Exit Ticket asks for your name and student ID. Teaching feedback is anonymous</li></ul></div>
  <div class="col"><div class="panel grow"><table class="t" style="font-size:17px"><tr><th>Key</th><th>What it does</th></tr>
  <tr><td>→ ←</td><td>Next or previous slide</td></tr><tr><td>D</td><td>Python for this slide</td></tr>
- <tr><td>P</td><td>Play or pause the narration</td></tr><tr><td>C</td><td>Captions on or off</td></tr><tr><td>F</td><td>Full screen</td></tr></table>
-@@ -320,6 +320,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 1</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -319,8 +319,9 @@
+ <li>Class 2: bonding, structure and properties. Why is Cu a conductor and SiO<sub>2</sub> an insulator?</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 1</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 1</b><p style="margin:8px 0">A silicon atom gains one electron. What changes about its charge, and why is it still silicon?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/01-atoms-ions/narration_s01.py
 +++ b/sessions/01-atoms-ions/narration_s01.py
-@@ -45,7 +45,7 @@
-  "The slides have a narrated version like this one, with captions. Use it when you miss a class, or to review.",
+@@ -46,5 +46,5 @@
   "On slides marked D, Python, press the D key to see the code that produced the numbers. You can run it in your browser.",
   "The lab page works on a laptop or a phone. You predict first and then check, and each step opens when you finish the one before.",
 - "At the end you download an answer file and upload it to myCourseVille. The Exit Ticket and feedback form is anonymous."],
 + "At the end you download an answer file and upload it to myCourseVille. Use your name and student ID for the Exit Ticket. Teaching feedback is anonymous."],
  # 7 Start with a chip
  ["Let us start with a chip. This is a simplified cross section, not to scale.",
-  "At the bottom is the silicon wafer, layer A. The transistors are built in it, in the doped regions shown as white bands.",
-@@ -156,7 +156,7 @@
-  "If you like, try the PhET simulation Build an Atom.",
+@@ -157,6 +157,7 @@
   "Class 2 asks why copper is a conductor and silicon dioxide is an insulator. The answer is in how their atoms bond."],
  # 24 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 1.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 2."],
-+["Scan the code for Class 1. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 2."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/02-bonding-materials/slides_s02.js
 +++ b/sessions/02-bonding-materials/slides_s02.js
-@@ -294,6 +294,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 2</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 2 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 2 · Bonding, structure and properties · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 2 · Bonding, structure and properties · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -44,5 +44,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 2 · Lab 2</p><h1 style="font-size:54px">Bonding, structure and properties</h1>
+ <div class="sub">Why a chip needs a metal, a semiconductor and an insulator, and how bonding and structure explain the difference</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCell()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCell()),
+ notes:"Class 1 counted particles. Today the question is how atoms hold together, and why that decides whether a material conducts."});
+
+@@ -153,5 +153,5 @@
+ notes:"Si-O is polar covalent, not ionic: SiO2 is a covalent network with partial charges on Si and O."});
+
+-S.push({kicker:"Part 1 · Metallic bonding and conduction", title:"Why a metal conducts and a network solid does not", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
++S.push({kicker:"Part 1 · Metallic bonding and conduction", title:"Why copper conducts and silicon dioxide insulates", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+ <li>In Cu, each atom gives about one electron to the whole solid. These electrons are not tied to any one atom</li>
+ <li>Apply a voltage and they drift together: that is the current in a wire</li>
+@@ -293,8 +293,9 @@
+ <li>Bring a calculator to Class 3: moles, molar mass and the mass of SiO<sub>2</sub> grown on a wafer</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 2</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 2</b><p style="margin:8px 0">Graphite and silicon dioxide both have covalent bonds. Why can graphite carry current along its layers while silicon dioxide insulates a wire?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/02-bonding-materials/narration_s02.py
 +++ b/sessions/02-bonding-materials/narration_s02.py
-@@ -126,7 +126,7 @@
-  "Read OpenStax Chemistry two e, section seven point two on covalent bonding, and section ten point five on the solid state of matter.",
+@@ -128,6 +128,7 @@
   "And bring a calculator to Class 3, where we use moles and molar mass to find the mass of silicon dioxide grown on a wafer."],
  # 22 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 2.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 3."],
-+["Scan the code for Class 2. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 3."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/03-moles-stoichiometry/slides_s03.js
 +++ b/sessions/03-moles-stoichiometry/slides_s03.js
-@@ -245,6 +245,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 3</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 3 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 3 · Moles, units and stoichiometry · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 3 · Moles, units and stoichiometry · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -36,5 +36,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 3 · Lab 3</p><h1 style="font-size:54px">Moles, units and stoichiometry</h1>
+ <div class="sub">From a mass of silicon to a number of atoms, and from a balanced equation to the oxide grown on a wafer</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroWafer()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroWafer()),
+ notes:"Classes 1 and 2 counted atoms one at a time. Today we count them by weighing."});
+
+@@ -244,8 +244,9 @@
+ <li>Class 4: solutions, concentration and electrolytes. How much CuSO<sub>4</sub> is in a plating bath, and why it conducts</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 3</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 3</b><p style="margin:8px 0">When silicon reacts with excess oxygen to form SiO₂, why does the oxide weigh more than the silicon consumed even though their mole amounts are equal?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/03-moles-stoichiometry/narration_s03.py
 +++ b/sessions/03-moles-stoichiometry/narration_s03.py
-@@ -111,7 +111,7 @@
-  "Read OpenStax Chemistry two e, section three point one on the mole concept and section four point three on reaction stoichiometry.",
+@@ -112,6 +112,7 @@
   "Class 4 is about solutions, concentration and electrolytes: how much copper sulfate is in a plating bath, and why the bath conducts."],
  # 21 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 3.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 4."],
-+["Scan the code for Class 3. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 4."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/04-solutions-electrolytes/slides_s04.js
 +++ b/sessions/04-solutions-electrolytes/slides_s04.js
-@@ -223,6 +223,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 4</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 4 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 4 · Solutions, concentration and electrolytes · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 4 · Solutions, concentration and electrolytes · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -43,5 +43,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 4 · Lab 4</p><h1 style="font-size:54px">Solutions, concentration and electrolytes</h1>
+ <div class="sub">How much CuSO<sub>4</sub> is in a copper plating bath, how to make and dilute it, and why it carries current</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroBath()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroBath()),
+ notes:"The plating bath is today's running example; Class 10 plates Cu from it."});
+
+@@ -222,8 +222,9 @@
+ <li>Class 5: acids, bases, pH and equilibrium</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 4</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 4</b><p style="margin:8px 0">You double the volume of a copper sulfate solution by adding water. What happens to the Cu²⁺ concentration, and why?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/04-solutions-electrolytes/narration_s04.py
 +++ b/sessions/04-solutions-electrolytes/narration_s04.py
-@@ -97,7 +97,7 @@
-  "Read OpenStax Chemistry two e, section three point three on molarity and section three point four on other units of concentration.",
+@@ -98,6 +98,7 @@
   "Class 5 is about acids, bases, pH and chemical equilibrium."],
  # 19 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 4.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 5."],
-+["Scan the code for Class 4. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 5."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/05-ph-equilibrium/slides_s05.js
 +++ b/sessions/05-ph-equilibrium/slides_s05.js
-@@ -221,6 +221,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 5</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 5 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 5 · Acids, bases, pH and equilibrium · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 5 · Acids, bases, pH and equilibrium · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -39,5 +39,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 5 · Lab 5</p><h1 style="font-size:54px">Acids, bases, pH and equilibrium</h1>
+ <div class="sub">Reading the pH scale, why a factor of 10 hides in each unit, and what "at equilibrium" really means</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroWater()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroWater()),
+ notes:"pH is the x-axis of the Pourbaix diagram in Class 13; equilibrium returns in Class 9."});
+
+@@ -220,8 +220,9 @@
+ <li>Optional: PhET <i>pH Scale Basics</i></li><li>Class 6: electronic materials, energy bands and doping of Si</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 5</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 5</b><p style="margin:8px 0">A rinse changes from pH 5 to pH 3. In the dilute model, how does the H⁺ concentration change, and why?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/05-ph-equilibrium/narration_s05.py
 +++ b/sessions/05-ph-equilibrium/narration_s05.py
-@@ -104,7 +104,7 @@
-  "Read OpenStax Chemistry two e, section thirteen point one on chemical equilibria and section fourteen point two on pH and p O H.",
+@@ -105,6 +105,7 @@
   "Class 6 is about electronic materials: energy bands and the doping of silicon."],
  # 20 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 5.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 6."],
-+["Scan the code for Class 5. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 6."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/06-bands-doping/slides_s06.js
 +++ b/sessions/06-bands-doping/slides_s06.js
-@@ -235,6 +235,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 6</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 6 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 6 · Electronic materials: bands and doping · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 6 · Electronic materials: bands and doping · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -46,5 +46,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 6 · Lab 6</p><h1 style="font-size:54px">Electronic materials: bands and doping</h1>
+ <div class="sub">Why Si is a semiconductor, what electrons and holes are, and how one atom in five million cuts its resistivity about half a million times</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroLattice()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroLattice()),
+ notes:"Class 2 said Si sits in between and that doping moves it; today is the why and the how much."});
+
+@@ -234,8 +234,9 @@
+ <li>Class 7: redox reactions and electron balance. Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu at last</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 6</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 6</b><p style="margin:8px 0">Why does adding phosphorus to silicon increase the number of mobile electrons while the crystal stays electrically neutral?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/06-bands-doping/narration_s06.py
 +++ b/sessions/06-bands-doping/narration_s06.py
-@@ -101,7 +101,7 @@
-  "Read OpenStax Chemistry two e, section ten point five again on semiconductors. For more depth, OpenStax University Physics volume three, section nine point six covers semiconductors and doping.",
+@@ -102,6 +102,7 @@
   "Class 7 is about redox reactions and electron balance, where the copper two plus ion finally takes its two electrons."],
  # 19 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 6.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 7."],
-+["Scan the code for Class 6. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 7."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/07-redox-balance/slides_s07.js
 +++ b/sessions/07-redox-balance/slides_s07.js
-@@ -305,6 +305,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 7</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 7 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 7 · Redox reactions and electron balance · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 7 · Redox reactions and electron balance · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -85,5 +85,5 @@
+ S.push({cls:"title-slide", html:()=>`<div style="display:flex;align-items:center;gap:36px"><div style="flex:1;min-width:0"><p class="kicker">Class 7 · Lab 7</p><h1 style="font-size:56px">Redox reactions and electron balance</h1>
+ <div class="sub">Who loses electrons, who gains them, and how to make the count come out even</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p></div><div style="flex:0 0 430px">${heroSVG()}</div></div>`,
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p></div><div style="flex:0 0 430px">${heroSVG()}</div></div>`,
+ notes:"First class of the electrochemistry block. Class 6 moved electrons within a solid; today they move between species."});
+
+@@ -304,8 +304,9 @@
+ <li>Class 8: cells and batteries. The same two half-reactions, at two electrodes joined by a wire</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 7</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 7</b><p style="margin:8px 0">Each Al atom releases three electrons and each Cu²⁺ ion gains two. How many Cu atoms can two Al atoms produce, and why?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/07-redox-balance/narration_s07.py
 +++ b/sessions/07-redox-balance/narration_s07.py
-@@ -126,7 +126,7 @@
-  "Read OpenStax Chemistry two e, section four point two on oxidation-reduction reactions, and section seventeen point one on balancing with half-reactions.",
+@@ -127,6 +127,7 @@
   "Class 8 is about cells and batteries: the same two half-reactions, at two electrodes joined by a wire."],
  # 20 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 7.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 8."],
-+["Scan the code for Class 7. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 8."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/08-cells-batteries/slides_s08.js
 +++ b/sessions/08-cells-batteries/slides_s08.js
-@@ -231,6 +231,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 8</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 8 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 8 · Cells and batteries · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 8 · Cells and batteries · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -59,5 +59,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 8 · Lab 8</p><h1 style="font-size:54px">Cells and batteries</h1>
+ <div class="sub">Electrons through the wire, ions through the electrolyte: the Daniell cell, the Li-ion cell and the zinc-air cell</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCell()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCell()),
+ notes:"Class 7 ran Zn + Cu2+ in one beaker. Today the same reaction runs in two half-cells, and the electrons do work on the way."});
+
+@@ -230,8 +230,9 @@
+ <li>Class 9: cell potentials and the Nernst equation. Where the 1.10 V of the Daniell cell comes from</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 8</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 8</b><p style="margin:8px 0">Why must a lithium-ion battery separator let ions pass while blocking electrons during discharge?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/08-cells-batteries/narration_s08.py
 +++ b/sessions/08-cells-batteries/narration_s08.py
-@@ -108,7 +108,7 @@
-  "Read OpenStax Chemistry two e, section seventeen point two on galvanic cells, and section seventeen point five on batteries and fuel cells.",
+@@ -109,6 +109,7 @@
   "Class 9 is about cell potentials and the Nernst equation, and where the one point one volts of the Daniell cell comes from."],
  # 20 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 8.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 9."],
-+["Scan the code for Class 8. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 9."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/09-nernst/slides_s09.js
 +++ b/sessions/09-nernst/slides_s09.js
-@@ -210,6 +210,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 9</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 9 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 9 · Cell potentials and the Nernst equation · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 9 · Cell potentials and the Nernst equation · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -26,5 +26,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 9 · Lab 9</p><h1 style="font-size:54px">Cell potentials and the Nernst equation</h1>
+ <div class="sub">Where the 1.10 V of the Daniell cell comes from, what it says about the reaction, and how concentration moves it</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroVolt()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroVolt()),
+ notes:"Class 7 gave the order of metals; Class 8 the paths. Today the order becomes numbers in volts."});
+
+@@ -209,8 +209,9 @@
+ <li>Class 10: Faraday's law and battery capacity. How much Cu a current deposits, and what Ah and Wh mean</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 9</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 9</b><p style="margin:8px 0">For Zn + Cu²⁺ → Zn²⁺ + Cu, what happens to the cell voltage if [Cu²⁺] falls while [Zn²⁺] and temperature stay fixed? Use Q to explain.</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/09-nernst/narration_s09.py
 +++ b/sessions/09-nernst/narration_s09.py
-@@ -109,7 +109,7 @@
-  "Read OpenStax Chemistry two e, section seventeen point three on electrode and cell potentials, and section seventeen point four on potential, free energy and equilibrium.",
+@@ -110,6 +110,7 @@
   "Class 10 is about Faraday's law and battery capacity: how much copper a current deposits, and what amp hours and watt hours mean."],
  # 20 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 9.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 10."],
-+["Scan the code for Class 9. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 10."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/10-faraday-capacity/slides_s10.js
 +++ b/sessions/10-faraday-capacity/slides_s10.js
-@@ -195,6 +195,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 10</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 10 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 10 · Faraday’s law and battery capacity · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 10 · Faraday’s law and battery capacity · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -33,5 +33,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 10 · Lab 10</p><h1 style="font-size:54px">Faraday’s law and battery capacity</h1>
+ <div class="sub">Count the electrons as charge: how much Cu a current plates, and what Ah and Wh on a battery mean</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroPlate()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroPlate()),
+ notes:"Class 7 counted electrons; Class 9 introduced F. Today the two meet."});
+
+@@ -194,8 +194,9 @@
+ <li>Class 11: the electric double layer and supercapacitors. Charge stored at a surface, without a reaction</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 10</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 10</b><p style="margin:8px 0">If the copper plating area doubles at the same total current, time and current efficiency, what happens to the average copper thickness, and why?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/10-faraday-capacity/narration_s10.py
 +++ b/sessions/10-faraday-capacity/narration_s10.py
-@@ -98,7 +98,7 @@
-  "Read OpenStax Chemistry two e, section seventeen point seven on electrolysis, the part on quantitative aspects.",
+@@ -99,6 +99,7 @@
   "Class 11 is about the electric double layer and supercapacitors: charge stored at a surface, without a reaction."],
  # 19 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 10.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 11."],
-+["Scan the code for Class 10. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 11."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/11-edlc/slides_s11.js
 +++ b/sessions/11-edlc/slides_s11.js
-@@ -217,6 +217,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 11</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 11 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 11 · The double layer and supercapacitors · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 11 · The double layer and supercapacitors · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -34,5 +34,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 11 · Lab 11</p><h1 style="font-size:54px">The double layer and supercapacitors</h1>
+ <div class="sub">Charge stored at a surface, with no reaction: how a supercapacitor works, how to measure its capacitance, and why a chip is full of capacitors</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroDL()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroDL()),
+ notes:"Classes 7 to 10 moved electrons across an interface by reaction. Today nothing crosses."});
+
+@@ -216,8 +216,9 @@
+ <li>Class 12: electrode kinetics and mass transport. Why a reaction needs extra voltage to run fast, and where the limit is</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 11</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 11</b><p style="margin:8px 0">At fixed capacitance, what happens to the energy stored in an ideal supercapacitor if its voltage doubles within the safe range? Explain why.</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/11-edlc/narration_s11.py
 +++ b/sessions/11-edlc/narration_s11.py
-@@ -102,7 +102,7 @@
-  "Read OpenStax University Physics volume two, section eight point one on capacitors and capacitance, and section eight point three on the energy stored in a capacitor.",
+@@ -103,6 +103,7 @@
   "Class 12 is about electrode kinetics and mass transport: why a reaction needs extra voltage to run fast, and where the limit is."],
  # 19 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 11.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 12."],
-+["Scan the code for Class 11. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 12."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/12-kinetics-transport/slides_s12.js
 +++ b/sessions/12-kinetics-transport/slides_s12.js
-@@ -208,6 +208,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 12</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 12 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 12 · Electrode kinetics and mass transport · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 12 · Electrode kinetics and mass transport · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -34,5 +34,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 12 · Lab 12</p><h1 style="font-size:54px">Electrode kinetics and mass transport</h1>
+ <div class="sub">Why a reaction needs extra voltage to run fast, and why, past a point, more voltage hardly helps</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroElectrode()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroElectrode()),
+ notes:"Class 9 said whether a reaction can go; today, how fast it goes, and what limits it."});
+
+@@ -208,8 +208,9 @@
+ <li>Class 13: the Cu Pourbaix diagram. Which form of Cu is stable at each pH and potential</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 12</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 12</b><p style="margin:8px 0">Stirring raises the limiting current for copper deposition. What changes near the electrode to make this possible?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/12-kinetics-transport/narration_s12.py
 +++ b/sessions/12-kinetics-transport/narration_s12.py
-@@ -102,7 +102,7 @@
-  "Read OpenStax Chemistry two e, section twelve point five on collision theory and activation energy, and section twelve point seven on catalysis.",
+@@ -103,6 +103,7 @@
   "Class 13 is about the copper Pourbaix diagram: which form of copper is stable at each pH and potential."],
  # 19 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 12.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 13."],
-+["Scan the code for Class 12. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 13."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/13-cu-pourbaix/slides_s13.js
 +++ b/sessions/13-cu-pourbaix/slides_s13.js
-@@ -199,6 +199,6 @@
- S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 13</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 13 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 13 · The Cu Pourbaix diagram · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 13 · The Cu Pourbaix diagram · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -47,5 +47,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 13 · Lab 13</p><h1 style="font-size:54px">The Cu Pourbaix diagram</h1>
+ <div class="sub">One map of which form of Cu is stable at each pH and potential: metal, ion or oxide</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCu()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroCu()),
+ notes:"The Nernst equation of Class 9 with pH added, for the metal of every interconnect."});
+
+@@ -198,8 +198,9 @@
+ <li>Class 14: review in three stations. Bring your Lab 6, 10 and 11 answers; you will use those numbers again</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 13</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback: pace, confidence, how far you got in the lab, and what is still unclear</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and feedback · 5 minutes", title:"Exit Ticket and feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 13</b><p style="margin:8px 0">A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime?</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback using the separate form on the same page.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last five minutes."});
 --- a/sessions/13-cu-pourbaix/narration_s13.py
 +++ b/sessions/13-cu-pourbaix/narration_s13.py
-@@ -99,7 +99,7 @@
-  "Read OpenStax Chemistry two e, section seventeen point six on corrosion.",
+@@ -100,6 +100,7 @@
   "Class 14 is a review in three stations. Bring your answers from Labs 6, 10 and 11, because you will use those numbers again."],
  # 19 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 13.",
 - "Paste the answers that the lab page copied for you, and tell us about the pace, your confidence, how far you got in the lab, and what is still unclear.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you, and see you in Class 14."],
-+["Scan the code for Class 13. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers copied from the lab. The separate feedback form asks about pace, confidence, how far you got in the lab, and what is still unclear.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you, and see you in Class 14."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "You can also give anonymous feedback on today's class using the separate form.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]
 --- a/sessions/14-review/slides_s14.js
 +++ b/sessions/14-review/slides_s14.js
-@@ -142,6 +142,6 @@
- S.push({kicker:"Exit Ticket and course feedback · 15 minutes", title:"Exit Ticket, and feedback on the whole course", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
- <li>Scan the code and choose <b>Class 14</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
- <li>Feedback on today, then on the whole course: this is the only time the form asks about the course as a whole</li><li>Studying on your own? Choose "On my own"</li></ul>
+@@ -1,4 +1,4 @@
+ /* ---------- Class 14 helpers ---------- */
+-const foot = "2182209 Chemistry for Semiconductor Engineering · Class 14 · Review: three stations · draft for 2027";
++const foot = "2182209 Chemistry for Semiconductor Engineering · Class 14 · Review: three stations · Semester 2/2026";
+ const LC = () => R.lecture;
+ const S = [];
+@@ -23,5 +23,5 @@
+ S.push({cls:"title-slide", html:()=>TITLE3(`<p class="kicker">Class 14 · Lab 14</p><h1 style="font-size:54px">Review: three stations</h1>
+ <div class="sub">The review before the midterm: materials and doping, Cu deposition, and a supercapacitor or a battery, Classes 1 to 13 in three problems</div>
+-<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Draft for the 2027 offering</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroReview()),
++<div class="meta">2182209 Chemistry for Semiconductor Engineering<br>Soorathep Kheawhom, Ph.D., FRSC<br>Department of Chemical Engineering, Chulalongkorn University<br>Semester 2, academic year 2026</div><p style="margin-top:28px;font-size:19px"><a href="?narrate=1">Studying on your own? Open the narrated version</a></p>`, heroReview()),
+ notes:"Last class of this half. Today the Exit Ticket form also asks about the whole course, once."});
+
+@@ -33,5 +33,5 @@
+ <tr><td>Station 2</td><td>Cu deposition (Classes 9, 10, 13)</td><td class="n">20</td></tr>
+ <tr><td>Station 3</td><td>A supercapacitor or a battery (Classes 10, 11)</td><td class="n">20</td></tr>
+-<tr><td></td><td>Exit Ticket, and feedback on the whole course</td><td class="n">15</td></tr>
++<tr><td></td><td>Exit Ticket and course feedback</td><td class="n">15</td></tr>
+ <tr><td></td><td><b>Total</b></td><td class="n"><b>90</b></td></tr></table>
+ <p class="note">Studying on your own: the narration takes about 7 minutes. Then work through the three stations in Lab 14.</p></div></div>`});
+@@ -142,8 +142,9 @@
+ <li>Keep your lab answer files: they hold the numbers you will need again</li></ul></div></div>`});
+
+-S.push({kicker:"Exit Ticket and course feedback · 15 minutes", title:"Exit Ticket, and feedback on the whole course", html:()=>`<div class="body"><div class="col w55"><ul class="b sm">
+-<li>Scan the code and choose <b>Class 14</b></li><li>Exit Ticket: paste the answers that the lab page copies for you</li>
+-<li>Feedback on today, then on the whole course: this is the only time the form asks about the course as a whole</li><li>Studying on your own? Choose "On my own"</li></ul>
 -<p class="note">One form for both. Anonymous; no name or student ID.</p></div>
-+<p class="note">Use your name and student ID for the Exit Ticket. Teaching feedback is separate and anonymous.</p></div>
- <div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
+-<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open the Exit Ticket</a></div></div></div>`,
++S.push({kicker:"Exit Ticket and course feedback · 15 minutes", title:"Exit Ticket and course feedback", html:()=>`<div class="body"><div class="col w55"><div class="panel" style="font-size:25px;line-height:1.38;margin-bottom:22px"><b>Class 14</b><p style="margin:8px 0">A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery.</p></div>
++<ul class="b sm">
++<li>Scan the code. Enter your name and student ID. No sign-in is needed.</li>
++<li>Answer in your own words in one or two sentences.</li>
++<li>Give optional anonymous feedback on this class and the full 14-class series.</li></ul></div>
++<div class="col"><div class="panel grow" style="align-items:center;justify-content:center;text-align:center"><div style="width:270px">__QR_EXIT__</div><a href="__EXIT_URL__" target="_blank" rel="noopener" style="color:${C.teal};font-size:18px;margin-top:10px">Open Exit Ticket and feedback</a></div></div></div>`,
  notes:"Leave this slide on screen for the last fifteen minutes."});
 --- a/sessions/14-review/narration_s14.py
 +++ b/sessions/14-review/narration_s14.py
-@@ -11,7 +11,7 @@
- # 1 Title
- ["Welcome to Class 14, the last class of this half: a review in three stations.",
+@@ -12,5 +12,5 @@
+ ["Welcome to Class 14, the last class of this half: a review in three stations before the midterm.",
   "Today you use what you learned in Classes 1 to 13 on three problems: the materials and doping of a chip, copper deposition, and the choice between a supercapacitor and a battery.",
 - "Today's Exit Ticket form also asks about the whole course, once."],
 + "Today's anonymous feedback also asks about the whole course."],
  # 2 Plan
  ["Here is the plan for today.",
-  "A five minute activity, then ten minutes on the course as a whole and on how the stations work.",
-@@ -74,7 +74,7 @@
-  "The band gaps of Class 6, the potentials of Class 9, and the Pourbaix map of Class 13 return when semiconductors meet solutions.",
+@@ -76,6 +76,7 @@
   "Keep your lab answer files. They hold the numbers you will need again."],
  # 14 Exit Ticket
 -["To finish, open the Exit Ticket and feedback form. Scan the code and choose Class 14.",
 - "Paste the answers that the lab page copied for you. Then give your feedback on today, and on the whole course. This is the only time the form asks about the course as a whole, so please take the time to answer it.",
 - "If you studied on your own, choose On my own. The form is anonymous. Thank you for this half of the course."],
-+["Scan the code for Class 14. Open the Exit Ticket and enter your name and student I D. No sign-in is needed.",
-+ "Paste the answers that the lab page copied for you. Then open the separate anonymous feedback form. This is the only time it asks about the course as a whole, so please take the time to answer it.",
-+ "If you studied on your own, choose On my own. The teaching feedback is anonymous. Thank you for this half of the course."],
++[('Scan the code and open the Exit Ticket. Enter your name and student I D. No sign-in is needed.', 'Scan the code and open the Exit Ticket. Enter your name and student ID. No sign-in is needed.'),
++ 'Answer the question in one or two sentences in your own words.',
++ "The separate anonymous feedback form asks about today's class and the whole course.",
++ 'If you studied on your own, choose "On my own" on the feedback form. Thank you.'],
  ]

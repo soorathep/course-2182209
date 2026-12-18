@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -71,8 +79,16 @@ button.ghost.on{background:var(--teal);color:#fff}
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 9 · Lab</div><h1>How concentration moves a potential</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 9 · Lab</div><h1>How concentration moves a potential</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
 <p>You see how the potential of a Cu electrode moves when the Cu<sup>2+</sup> solution is diluted, then calculate the standard potential and Gibbs energy of the Daniell cell, and its potential away from 1 M. Write each prediction before you look; the next step stays locked until you do. After two tries the expected value is shown.</p>
@@ -116,22 +132,32 @@ button.ghost.on{background:var(--teal);color:#fff}
 <div class="step" data-step="4a"><span class="tag e">EXPLAIN</span>Explain to a classmate why diluting the Cu<sup>2+</sup> lowers its potential, why E° is not multiplied when the Al equation is multiplied, and how large concentration effects are compared with the choice of metal. Use numbers from this lab.
  <textarea id="e5"></textarea><button data-save="4a">Save</button></div>
 </section>
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 9</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="nernst_lab.py">nernst_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 9 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 9</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="nernst_lab.py">nernst_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 9 Exit Ticket</h2>
+<p class="prompt">For Zn + Cu²⁺ → Zn²⁺ + Cu, what happens to the cell voltage if [Cu²⁺] falls while [Zn²⁺] and temperature stay fixed? Use Q to explain.</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=9" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=9#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"E0":[{"m":"Ag","ion":"Ag+","E0":0.8,"z":1},{"m":"Cu","ion":"Cu2+","E0":0.34,"z":2},{"m":"H2","ion":"H+","E0":0.0,"z":2},{"m":"Fe","ion":"Fe2+","E0":-0.44,"z":2},{"m":"Zn","ion":"Zn2+","E0":-0.76,"z":2},{"m":"Al","ion":"Al3+","E0":-1.66,"z":3}],"cells":{"Ag|Cu":{"cathode":"Ag","anode":"Cu","n":2,"E0":0.46,"dG0_kJ":-88.766506,"goes":true},"Ag|H2":{"cathode":"Ag","anode":"H2","n":2,"E0":0.8,"dG0_kJ":-154.376531,"goes":true},"Ag|Fe":{"cathode":"Ag","anode":"Fe","n":2,"E0":1.24,"dG0_kJ":-239.283624,"goes":true},"Ag|Zn":{"cathode":"Ag","anode":"Zn","n":2,"E0":1.56,"dG0_kJ":-301.034236,"goes":true},"Ag|Al":{"cathode":"Ag","anode":"Al","n":3,"E0":2.46,"dG0_kJ":-712.061751,"goes":true},"Cu|Ag":{"cathode":"Cu","anode":"Ag","n":2,"E0":-0.46,"dG0_kJ":88.766506,"goes":false},"Cu|H2":{"cathode":"Cu","anode":"H2","n":2,"E0":0.34,"dG0_kJ":-65.610026,"goes":true},"Cu|Fe":{"cathode":"Cu","anode":"Fe","n":2,"E0":0.78,"dG0_kJ":-150.517118,"goes":true},"Cu|Zn":{"cathode":"Cu","anode":"Zn","n":2,"E0":1.1,"dG0_kJ":-212.267731,"goes":true},"Cu|Al":{"cathode":"Cu","anode":"Al","n":6,"E0":2.0,"dG0_kJ":-1157.823985,"goes":true},"H2|Ag":{"cathode":"H2","anode":"Ag","n":2,"E0":-0.8,"dG0_kJ":154.376531,"goes":false},"H2|Cu":{"cathode":"H2","anode":"Cu","n":2,"E0":-0.34,"dG0_kJ":65.610026,"goes":false},"H2|Fe":{"cathode":"H2","anode":"Fe","n":2,"E0":0.44,"dG0_kJ":-84.907092,"goes":true},"H2|Zn":{"cathode":"H2","anode":"Zn","n":2,"E0":0.76,"dG0_kJ":-146.657705,"goes":true},"H2|Al":{"cathode":"H2","anode":"Al","n":6,"E0":1.66,"dG0_kJ":-960.993908,"goes":true},"Fe|Ag":{"cathode":"Fe","anode":"Ag","n":2,"E0":-1.24,"dG0_kJ":239.283624,"goes":false},"Fe|Cu":{"cathode":"Fe","anode":"Cu","n":2,"E0":-0.78,"dG0_kJ":150.517118,"goes":false},"Fe|H2":{"cathode":"Fe","anode":"H2","n":2,"E0":-0.44,"dG0_kJ":84.907092,"goes":false},"Fe|Zn":{"cathode":"Fe","anode":"Zn","n":2,"E0":0.32,"dG0_kJ":-61.750613,"goes":true},"Fe|Al":{"cathode":"Fe","anode":"Al","n":6,"E0":1.22,"dG0_kJ":-706.272631,"goes":true},"Zn|Ag":{"cathode":"Zn","anode":"Ag","n":2,"E0":-1.56,"dG0_kJ":301.034236,"goes":false},"Zn|Cu":{"cathode":"Zn","anode":"Cu","n":2,"E0":-1.1,"dG0_kJ":212.267731,"goes":false},"Zn|H2":{"cathode":"Zn","anode":"H2","n":2,"E0":-0.76,"dG0_kJ":146.657705,"goes":false},"Zn|Fe":{"cathode":"Zn","anode":"Fe","n":2,"E0":-0.32,"dG0_kJ":61.750613,"goes":false},"Zn|Al":{"cathode":"Zn","anode":"Al","n":6,"E0":0.9,"dG0_kJ":-521.020793,"goes":true},"Al|Ag":{"cathode":"Al","anode":"Ag","n":3,"E0":-2.46,"dG0_kJ":712.061751,"goes":false},"Al|Cu":{"cathode":"Al","anode":"Cu","n":6,"E0":-2.0,"dG0_kJ":1157.823985,"goes":false},"Al|H2":{"cathode":"Al","anode":"H2","n":6,"E0":-1.66,"dG0_kJ":960.993908,"goes":false},"Al|Fe":{"cathode":"Al","anode":"Fe","n":6,"E0":-1.22,"dG0_kJ":706.272631,"goes":false},"Al|Zn":{"cathode":"Al","anode":"Zn","n":6,"E0":-0.9,"dG0_kJ":521.020793,"goes":false}},"K":0.0591593496857215,"F":96485.33212,"R":8.314462618,"T":298.15,"cu_curve":[[-4.0,0.221681],[-3.75,0.229076],[-3.5,0.236471],[-3.25,0.243866],[-3.0,0.251261],[-2.75,0.258656],[-2.5,0.266051],[-2.25,0.273446],[-2.0,0.280841],[-1.75,0.288236],[-1.5,0.29563],[-1.25,0.303025],[-1.0,0.31042],[-0.75,0.317815],[-0.5,0.32521],[-0.25,0.332605],[0.0,0.34]],"zn_curve":[[-4.0,-0.878319],[-3.75,-0.870924],[-3.5,-0.863529],[-3.25,-0.856134],[-3.0,-0.848739],[-2.75,-0.841344],[-2.5,-0.833949],[-2.25,-0.826554],[-2.0,-0.819159],[-1.75,-0.811764],[-1.5,-0.80437],[-1.25,-0.796975],[-1.0,-0.78958],[-0.75,-0.782185],[-0.5,-0.77479],[-0.25,-0.767395],[0.0,-0.76]],"E_cu":{"1.0":0.34,"0.1":0.3104203251571393,"0.01":0.2808406503142785,"0.001":0.2512609754714178}},"lab":{"K":0.0591593496857215,"E_cu":{"1.0":0.34,"0.1":0.3104203251571393,"0.01":0.2808406503142785,"0.001":0.2512609754714178},"per_decade":0.02957967484286075,"per_two":0.0591593496857215,"zncu":{"cathode":"Cu","anode":"Zn","n":2,"E0":1.1,"dG0_kJ":-212.267731,"goes":true},"alcu":{"cathode":"Cu","anode":"Al","n":6,"E0":2.0,"dG0_kJ":-1157.823985,"goes":true},"dan":1.0408406503142786,"F":96485.33212,"R":8.314462618,"T":298.15}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=9";
 const KEY="lab9-2027-v1";
 const ORDER=["1a", "1b", "2a", "3a", "3b", "3c", "4a"];
 const SAVES={"1a": {"radio": "p1"}, "4a": {"text": "e5"}};
@@ -144,7 +170,6 @@ try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const L=R.lab;
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -176,8 +201,7 @@ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=b.da
  markDone(id)});
 document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;const ok=CHECKS[id]();if(ok)markDone(id);else save()});
 function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?",v=id=>ST[id]||"?";$("sum").textContent=SUMMARY(v,sel).join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 Object.values(SAVES).forEach(sv=>{if(sv.radio&&ST[sv.radio]){const r=document.querySelector(`input[name="${sv.radio}"][value="${ST[sv.radio]}"]`);if(r)r.checked=true}});
 RESTORE.forEach(id=>{if(ST[id]!=null&&$(id))$(id).value=ST[id]});

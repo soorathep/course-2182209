@@ -1,4 +1,4 @@
-"""Class 13 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 13 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 A limited-species Pourbaix (potential-pH) diagram for Cu in water at 25 degC. Every number
 and every region on the Class 13 slides and in Lab 13 comes from this module.

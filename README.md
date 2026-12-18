@@ -2,9 +2,11 @@
 
 ## Semester 2, academic year 2026
 
-Classes 1 to 14 run from January to February 2027. The folder names, QR codes and portal identifiers use the calendar year to keep existing links and submissions intact.
+The first offering runs in Semester 2 of academic year 2026. Classes 1 to 14 meet in January and February 2027. The folder names, QR codes and portal identifiers use the calendar year to keep existing links and submissions intact.
 
-The front page redirects to `teaching/2182209/2027-draft/`, which holds each class's narrated slides, lab page, Python module and a class response page (`exit.html?s=N`). The response page links to the named exit ticket on the course portal and has a separate anonymous teaching-feedback form. These files are built in `2027/sessions/` in the course folder on the instructor's Mac and copied here unchanged. `scripts/build_pages.py` copies them into `_site/` byte for byte. Lab credit is the answer file each student uploads to myCourseVille. Folder names are fixed once their QR codes exist.
+The front page redirects to `teaching/2182209/2027-draft/`, which holds each class's narrated slides, lab page, Python module and a class response page (`exit.html?s=N`). Students submit both forms directly on GitHub Pages. The named Exit Ticket uses the course portal’s write-only `/api/pages-exit-tickets/N` endpoint. The separate anonymous feedback form posts to `/api/teaching-feedback-2027/N` without credentials or a ticket key. An open page keeps a random key per class for retries and edits. A fresh submission after reloading creates a separate ticket. Instructor review and CSV export require an authorized login. The original portal routes remain available.
+
+The Start Here page includes a printable pre-midterm syllabus. Each before-class page begins with a short Essentials exercise. These files are built in `2027/sessions/` in the course folder on the instructor's Mac and copied here unchanged. `scripts/build_pages.py` copies them into `_site/` byte for byte. Lab credit is the answer file each student uploads to myCourseVille. Folder names are fixed once their QR codes exist.
 
 Review [Semester 2/2026 exit-ticket responses](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor/exit-tickets?edition=2027) and [Semester 2/2026 anonymous teaching feedback](https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site/instructor/teaching-feedback-2027).
 
@@ -19,7 +21,7 @@ Edit the public lesson content in `content/course-data.json`. The `public/` dire
 
 The exit-ticket link in each lesson opens that class on the course portal. Students submit their name, student ID and answer there. Editing uses the original portal's browser cookie. The protected instructor guide, answer keys and response review also use the portal. For a change to an exit-ticket question, coordinate the displayed prompt and the hosted form's question together. Leave the existing responses and question snapshots intact.
 
-## End-of-class QR codes
+## Classic portal QR downloads
 
 Each slide contains the class question, a clickable link and the same QR code for everyone in that class. Replace or append the matching slide in the last five minutes of each lesson. Download the [editable PowerPoint](public/downloads/2182209-exit-ticket-slides.pptx), [projection PDF](public/downloads/2182209-exit-ticket-slides.pdf) or [14 individual QR images in one ZIP](classroom/2182209-exit-ticket-qr.zip).
 
@@ -27,7 +29,9 @@ The QR code opens the named exit ticket, with a link at the top to a separate an
 
 The QR assets are generated from the class prompts in `content/course-data.json` using `figures/build_exit_qr.py`. The same generated manifest and PNG files are inputs to `scripts/build_exit_slides.mjs` for the editable deck.
 
-The source patch for the Semester 2/2026 slide and narration instructions is in `classroom/2027-response-instructions.patch`. The updated recordings use the same synthetic voice.
+## Semester 2/2026 source updates
+
+The source patch for the Semester 2/2026 slide and narration instructions is in `classroom/2027-response-instructions.patch`. The updated recordings use the same synthetic voice. Keep the question for each class identical in the slide, lab, Pages form and `portal/lib/exit-ticket-edition.ts`. The production server validates the displayed prompt against its own copy before saving.
 
 The reviewed portal source changes are in `portal/`, outside the Pages artifact. They apply to the authenticated Sites project at baseline `50873dfea9cf6d33b80884e1238abaaf5a71a242`. The QR images and slide downloads are shared from `public/`. Apply these changes alongside the existing portal migrations, then build and test with the Sites workflow.
 

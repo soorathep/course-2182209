@@ -1,4 +1,4 @@
-"""Class 8 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 8 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Electrochemical cells and batteries: where electrons and ions go. Every number and every
 path on the Class 8 slides and in Lab 8 comes from this module.

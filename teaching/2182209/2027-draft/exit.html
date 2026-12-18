@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>2182209 · Semester 2/2026 · Exit ticket and feedback</title>
+<title>2182209 · Semester 2/2026 · Exit Ticket and feedback</title>
 <style>
 :root { --teal: #0F6E6B; --amber: #E29A2D; --ink: #1C242B; --graphite: #333F4A; --slate: #66727C; --mist: #B9C1C6; --paper: #F3F0EB; }
 * { box-sizing: border-box; }
@@ -20,19 +20,29 @@ legend, label.q { font-weight: 600; display: block; margin-bottom: 6px; padding:
 legend { float: left; width: 100%; }
 legend + * { clear: both; }
 .step { background: #fff; border: 1px solid var(--mist); border-radius: 6px; padding: 14px 16px; margin: 0 0 14px; }
-.step h2 { margin: 0; font-size: 1.25rem; }
-.step p { margin: .5rem 0; }
-.step-link { display: inline-block; background: var(--teal); color: #fff; border-radius: 4px; padding: 10px 14px; font-weight: 600; }
+
+
+nav { display:flex; flex-wrap:wrap; gap:12px 24px; font-weight:600; }
+h2 { font-size:1.35rem; color:var(--teal); margin-bottom:6px; }
+#ticket, #feedback { scroll-margin-top:1rem; }
+#feedback { margin-top:2rem; border-top:2px solid var(--mist); }
+#ticket-fields .q { margin:1rem 0 .4rem; }
+.identity { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.identity input { margin-top:4px; }
+.hint { color:var(--graphite); font-size:1rem; margin:0 0 8px; }
+textarea { display:block; }
+#uncertainty { min-height:72px; }
+@media(max-width:500px) { .identity { grid-template-columns:1fr; } }
 a { color: var(--teal); }
 #feedback { scroll-margin-top: 1rem; }
-textarea, select { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--mist); border-radius: 4px; background: #fff; color: var(--ink); }
+textarea, select, input[type="text"]:not(.hp) { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--mist); border-radius: 4px; background: #fff; color: var(--ink); }
 textarea { min-height: 96px; resize: vertical; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .opts label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--mist); border-radius: 4px; padding: 7px 11px; cursor: pointer; }
 .opts input { accent-color: var(--teal); }
 .opts label:has(input:checked) { border-color: var(--teal); background: #e7f1f0; }
 .optional { color: var(--slate); font-weight: 400; font-size: .9em; }
-button { width: 100%; font: 600 1.05rem/1 inherit; font-family: inherit; background: var(--teal); color: #fff; border: 0; border-radius: 4px; padding: 14px; cursor: pointer; }
+button { width: 100%; font-weight:600; font-size:1.05rem; font-family: inherit; background: var(--teal); color: #fff; border: 0; border-radius: 4px; padding: 14px; cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
 form > .status { margin-top: 12px; min-height: 1.4em; background: none; border: 0; padding: 0; }
 form > .status.ok { background: #e7f1f0; border-left: 4px solid var(--teal); padding: 12px 14px; }
@@ -49,22 +59,45 @@ form > .status.err { background: #fbeee9; border-left: 4px solid #BE654C; paddin
 <body>
 <main>
   <p class="course">2182209 Chemistry for Semiconductor Engineering · Classes 1 to 14 · Semester 2/2026</p>
-  <h1>Exit ticket and feedback</h1>
-  <p class="lede">Choose your class, then open the exit ticket or give anonymous teaching feedback.</p>
+  <h1>Exit Ticket and feedback</h1>
+  <p class="lede">Check the class number before you submit. You can use either form independently.</p>
   <div class="step">
+    <noscript>Enable JavaScript to submit either form.</noscript>
     <label class="q" for="session">Class</label>
     <select id="session" disabled></select>
   </div>
-  <section class="step" aria-labelledby="ticket-title">
-    <h2 id="ticket-title">Exit ticket</h2>
-    <p>Enter your name, student ID and answer. No sign-in is required. Your instructor can read your answer.</p>
-    <a class="step-link" id="exit-link" hidden>Open the exit ticket</a>
-    <p><a href="#feedback">Go to anonymous teaching feedback</a></p>
+  <nav aria-label="End of class">
+    <a href="#ticket">Exit Ticket</a>
+    <a href="#feedback">Anonymous feedback</a>
+  </nav>
+  <section id="ticket" aria-labelledby="ticket-title">
+    <h2 id="ticket-title">Exit Ticket</h2>
+    <p>Your instructor can see your name, student ID and answers. No sign-in is needed.</p>
+    <form id="ticket-form" method="post" autocomplete="off">
+      <fieldset id="ticket-fields" disabled>
+        <legend>Student details</legend>
+        <div class="identity">
+          <label>Full name<input name="studentName" type="text" maxlength="100" required></label>
+          <label>Student ID<input name="studentId" type="text" maxlength="30" required spellcheck="false" autocapitalize="none" pattern="[A-Za-z0-9._\-]{1,30}" title="Use letters, digits, periods, underscores or hyphens."></label>
+        </div>
+        <label class="q" id="question" for="answer"></label>
+        <p class="hint" id="answer-help">Use your own words. One or two sentences are enough.</p>
+        <textarea id="answer" name="answer" aria-describedby="answer-help" maxlength="5000" required></textarea>
+        <label class="q" for="uncertainty">What is still unclear?</label>
+        <p class="hint" id="uncertainty-help">Name one topic or write “None” if you feel confident.</p>
+        <textarea id="uncertainty" name="uncertainty" aria-describedby="uncertainty-help" maxlength="2000" required></textarea>
+      </fieldset>
+      <button type="submit" id="ticket-send" disabled>Submit Exit Ticket</button>
+      <div class="status" id="ticket-status" role="status" aria-live="polite"></div>
+    </form>
+    <p class="privacy">You can edit your answer while this page stays open. Submitting again after a reload creates a new ticket.</p>
+    <a href="#feedback">Go to optional anonymous feedback</a>
   </section>
+
   <section id="feedback" aria-labelledby="feedback-title">
   <h2 id="feedback-title">Anonymous teaching feedback</h2>
-  <p>Answer any feedback question below. Leave out your name, student ID and any other identifying details.</p>
-  <noscript><p>Enable JavaScript to open the form for the selected class and send feedback.</p></noscript>
+  <p>This feedback is optional and sent separately. Answer any question below. Leave out your name, student ID and any other identifying details.</p>
+
   <form id="f" novalidate autocomplete="off">
     <fieldset>
       <legend>Where are you answering from?</legend>
@@ -146,7 +179,7 @@ form > .status.err { background: #fbeee9; border-left: 4px solid #BE654C; paddin
         <textarea id="course_weak" name="course_weak" maxlength="3000"></textarea>
       </div>
       <div>
-        <label class="q" for="course_improve">One change you would make for next year <span class="optional">optional</span></label>
+        <label class="q" for="course_improve">One change you would make for the next offering <span class="optional">optional</span></label>
         <textarea id="course_improve" name="course_improve" maxlength="3000"></textarea>
       </div>
     </section>
@@ -156,11 +189,27 @@ form > .status.err { background: #fbeee9; border-left: 4px solid #BE654C; paddin
   </form>
   <p class="privacy">Your instructor can read the submitted feedback for this class. This form is separate from the exit ticket.</p>
   </section>
-  <p><a href="./">All Semester 2/2026 classes</a></p>
+  <p><a href="start.html">Start Here</a> · <a href="./">All Semester 2/2026 classes</a></p>
 </main>
 <script>
 const PORTAL = 'https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site';
-const TOTAL = 14;
+const questions = [
+  "A silicon atom gains one electron. What changes about its charge, and why is it still silicon?",
+  "Graphite and silicon dioxide both have covalent bonds. Why can graphite carry current along its layers while silicon dioxide insulates a wire?",
+  "When silicon reacts with excess oxygen to form SiO₂, why does the oxide weigh more than the silicon consumed even though their mole amounts are equal?",
+  "You double the volume of a copper sulfate solution by adding water. What happens to the Cu²⁺ concentration, and why?",
+  "A rinse changes from pH 5 to pH 3. In the dilute model, how does the H⁺ concentration change, and why?",
+  "Why does adding phosphorus to silicon increase the number of mobile electrons while the crystal stays electrically neutral?",
+  "Each Al atom releases three electrons and each Cu²⁺ ion gains two. How many Cu atoms can two Al atoms produce, and why?",
+  "Why must a lithium-ion battery separator let ions pass while blocking electrons during discharge?",
+  "For Zn + Cu²⁺ → Zn²⁺ + Cu, what happens to the cell voltage if [Cu²⁺] falls while [Zn²⁺] and temperature stay fixed? Use Q to explain.",
+  "If the copper plating area doubles at the same total current, time and current efficiency, what happens to the average copper thickness, and why?",
+  "At fixed capacitance, what happens to the energy stored in an ideal supercapacitor if its voltage doubles within the safe range? Explain why.",
+  "Stirring raises the limiting current for copper deposition. What changes near the electrode to make this possible?",
+  "A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime?",
+  "A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery."
+];
+const TOTAL = questions.length;
 const $ = (id) => document.getElementById(id);
 const selectedClass = () => Number($('session').value);
 const raw = new URLSearchParams(location.search).get('s');
@@ -170,32 +219,120 @@ const status = (message, kind = '') => {
   $('status').className = `status ${kind}`;
 };
 
-function updateClass() {
-  const number = selectedClass();
-  $('exit-link').href = `${PORTAL}/2027/exit-ticket/${number}`;
-  $('exit-link').textContent = `Open the Class ${number} exit ticket`;
-  $('whole').hidden = number !== TOTAL;
-  for (const field of $('whole').querySelectorAll('input, textarea')) field.disabled = number !== TOTAL;
+const ticketForm = $('ticket-form');
+const feedbackForm = $('f');
+const tickets = new Map();
+const feedbackDrafts = new Map();
+const feedbackSent = new Set();
+let currentClass = initialClass;
+let ticketBusy = false;
+let feedbackBusy = false;
+
+function ticketStatus(message, kind = '') {
+  $('ticket-status').textContent = message;
+  $('ticket-status').className = 'status ' + kind;
 }
 
-for (let i = 1; i <= TOTAL; i++) $('session').add(new Option(`Class ${i}`, String(i), false, i === initialClass));
+function updateButtons() {
+  $('session').disabled = ticketBusy || feedbackBusy;
+  const ticket = tickets.get(currentClass);
+  $('ticket-send').textContent = ticket.revision ? 'Update Exit Ticket' : 'Submit Exit Ticket';
+  $('ticket-send').disabled = ticketBusy || ticket.saved;
+  $('ticket-fields').disabled = ticketBusy;
+  $('send').disabled = feedbackBusy || feedbackSent.has(currentClass);
+  $('send').textContent = feedbackSent.has(currentClass) ? 'Feedback received' : 'Send anonymous feedback';
+}
+
+function updateClass() {
+  if (!tickets.has(currentClass)) {
+    tickets.set(currentClass, { ticketKey: crypto.randomUUID(), revision: 0, saved: false, fields: {} });
+  }
+  const ticket = tickets.get(currentClass);
+  $('question').textContent = questions[currentClass - 1];
+  $('ticket-title').textContent = 'Class ' + currentClass + ' Exit Ticket';
+  $('feedback-title').textContent = 'Class ' + currentClass + ' anonymous feedback';
+  ticketForm.reset();
+  for (const [name, value] of Object.entries(ticket.fields)) {
+    ticketForm.elements.namedItem(name).value = value;
+  }
+  ticketStatus(ticket.saved ? 'Exit Ticket saved for Class ' + currentClass + '.' : '', ticket.saved ? 'ok' : '');
+  feedbackForm.reset();
+  const showSurvey = currentClass === TOTAL;
+  $('whole').hidden = !showSurvey;
+  for (const field of $('whole').querySelectorAll('input, textarea')) field.disabled = !showSurvey;
+  for (const [name, value] of feedbackDrafts.get(currentClass) || []) {
+    feedbackForm.elements.namedItem(name).value = value;
+  }
+  status(feedbackSent.has(currentClass) ? 'Feedback received for Class ' + currentClass + '.' : '');
+  updateButtons();
+}
+
+for (let i = 1; i <= TOTAL; i++) $('session').add(new Option('Class ' + i, String(i), false, i === initialClass));
 $('wholeTitle').textContent = 'Classes 1 to 14 as a whole';
 $('wholeNote').textContent = 'Questions about the slides and labs across the first 14 classes. All optional.';
-document.querySelectorAll('.span-scope').forEach(node => { node.textContent = 'were Classes 1 to 14'; });
 updateClass();
-$('exit-link').hidden = false;
-$('session').disabled = false;
-$('send').disabled = false;
+if (location.hash === '#feedback') $('feedback').scrollIntoView();
 
 $('session').addEventListener('change', () => {
-  updateClass();
+  tickets.get(currentClass).fields = Object.fromEntries(new FormData(ticketForm));
+  feedbackDrafts.set(currentClass, new FormData(feedbackForm));
+  currentClass = selectedClass();
   const url = new URL(location.href);
-  url.searchParams.set('s', String(selectedClass()));
+  url.searchParams.set('s', String(currentClass));
   history.replaceState(null, '', url);
-  status('');
-  $('send').disabled = false;
-  $('send').textContent = 'Send anonymous feedback';
+  updateClass();
 });
+
+ticketForm.addEventListener('input', () => {
+  const ticket = tickets.get(currentClass);
+  ticket.saved = false;
+  ticketStatus(ticket.revision ? 'Submit your changes to update your ticket.' : '');
+  updateButtons();
+});
+
+ticketForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const ticket = tickets.get(currentClass);
+  if (ticketBusy || ticket.saved) return;
+  const fields = Object.fromEntries(new FormData(ticketForm));
+  for (const [name, value] of Object.entries(fields)) {
+    if (!value.trim()) {
+      ticketStatus('Complete all four fields before submitting.', 'err');
+      ticketForm.elements.namedItem(name).focus();
+      return;
+    }
+  }
+  ticketBusy = true;
+  ticketStatus('Saving your ticket…');
+  updateButtons();
+  try {
+    const response = await fetch(PORTAL + '/api/pages-exit-tickets/' + currentClass, {
+      method: 'POST',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+      redirect: 'error',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, ticketKey: ticket.ticketKey, revision: ticket.revision, question: questions[currentClass - 1] }),
+    });
+    const receipt = await response.json();
+    if (response.ok && receipt.saved === true && receipt.revision === ticket.revision + 1) {
+      ticket.revision = receipt.revision;
+      ticket.saved = true;
+      ticketStatus('Exit Ticket saved for Class ' + currentClass + '.', 'ok');
+    } else if (response.status >= 400 && response.status < 500 && receipt.message) {
+      ticketStatus(receipt.message, 'err');
+    } else {
+      throw new Error('No receipt');
+    }
+  } catch {
+    ticketStatus('We could not confirm delivery. Keep this page open and try again.', 'err');
+  } finally {
+    ticketBusy = false;
+    updateButtons();
+  }
+});
+
 
 $('f').addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -208,10 +345,10 @@ $('f').addEventListener('submit', async (event) => {
     return;
   }
   const number = selectedClass();
-  $('send').disabled = true;
-  $('session').disabled = true;
+  feedbackBusy = true;
+  updateButtons();
   status('Sending…');
-  let saved = false;
+
   const form = event.currentTarget;
   try {
     const response = await fetch(`${PORTAL}/api/teaching-feedback-2027/${number}`, {
@@ -225,10 +362,10 @@ $('f').addEventListener('submit', async (event) => {
     });
     const result = await response.json().catch(() => null);
     if (response.status === 201 && result?.saved === true) {
-      saved = true;
+      feedbackSent.add(number);
+      feedbackDrafts.delete(number);
       form.reset();
       status(`Thank you. Class ${number} feedback was received.`, 'ok');
-      $('send').textContent = 'Feedback received';
       return;
     }
     if (response.status >= 400 && response.status < 500) {
@@ -238,10 +375,9 @@ $('f').addEventListener('submit', async (event) => {
     throw new Error('Delivery unconfirmed');
   } catch {
     status('We could not confirm delivery. Sending again may create a second response.', 'err');
-    $('send').textContent = 'Send feedback again';
   } finally {
-    $('session').disabled = false;
-    $('send').disabled = saved;
+    feedbackBusy = false;
+    updateButtons();
   }
 });
 </script>

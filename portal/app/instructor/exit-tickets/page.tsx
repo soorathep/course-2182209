@@ -37,12 +37,14 @@ export default async function ExitTicketResponsesPage({ searchParams }: { search
       <div><p className="teacher-eyebrow">INSTRUCTOR RESOURCES · CLASSES 01–14</p><h1>Exit-ticket responses</h1><p>Instructor account: {access.user?.email}</p></div>
       <a href={chatGPTSignOutPath("/")} target="_top" className="teacher-signout">Sign out</a>
     </div>
-    <p className="exit-review-intro">Each row is the latest response from one browser for a class. The same student may appear more than once when using different browsers.</p>
+    <p className="exit-review-intro">{edition === "2027"
+      ? "Each row shows one ticket and its latest edits. A new submission after reopening the page creates another row. Use the student ID to check for repeats."
+      : "Each row is the latest response from one browser for a class. The same student may appear more than once when using different browsers."}</p>
     <nav className="exit-review-controls" aria-label="Course edition">
-      <a href="/instructor/exit-tickets?edition=2027" aria-current={edition === "2027" ? "page" : undefined}>2027 offering</a>{" · "}
+      <a href="/instructor/exit-tickets?edition=2027" aria-current={edition === "2027" ? "page" : undefined}>Semester 2/2026</a>{" · "}
       <a href="/instructor/exit-tickets" aria-current={edition === "classic" ? "page" : undefined}>Earlier course portal</a>
     </nav>
-    <h2>{edition === "2027" ? "2027 offering" : "Earlier course portal"}</h2>
+    <h2>{edition === "2027" ? "Semester 2/2026" : "Earlier course portal"}</h2>
     <ExitTicketResponses key={edition} edition={edition} />
   </main></div>;
 }

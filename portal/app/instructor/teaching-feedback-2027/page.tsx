@@ -10,7 +10,7 @@ import "../teaching-feedback/feedback.css";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-export const metadata = { title: "2027 anonymous teaching feedback", robots: { index: false, follow: false } };
+export const metadata = { title: "Semester 2/2026 anonymous teaching feedback", robots: { index: false, follow: false } };
 const path = "/instructor/teaching-feedback-2027";
 const pageSize = 25;
 
@@ -34,7 +34,7 @@ export default async function Feedback2027Page({ searchParams }: { searchParams:
   const access = await instructorAccess();
   if (!access.allowed) {
     return <div className="teacher-shell"><main id="main-content" className="teacher-login">
-      <h1>2027 anonymous teaching feedback</h1>
+      <h1>Semester 2/2026 anonymous teaching feedback</h1>
       <p>Sign in with the approved instructor account to review feedback.</p>
       {access.user
         ? <a className="teacher-button" href={chatGPTSignOutPath(path)} target="_top">Sign out to switch accounts</a>
@@ -50,7 +50,7 @@ export default async function Feedback2027Page({ searchParams }: { searchParams:
   }
   return <div className="teacher-shell"><main id="main-content" className="teacher-main feedback-review">
     <a className="teacher-back" href="/instructor">Instructor resources</a>
-    <h1>2027 anonymous teaching feedback</h1>
+    <h1>Semester 2/2026 anonymous teaching feedback</h1>
     {!selection ? <p>Choose a valid class and page. <a href={path}>Open Class 1</a></p>
       : !feedback ? <p>Feedback is temporarily unavailable. <a href={`?lesson=${selection.lessonNumber}`}>Try again</a></p>
       : <>

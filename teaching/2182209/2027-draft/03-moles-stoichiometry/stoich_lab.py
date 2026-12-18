@@ -1,4 +1,4 @@
-"""Class 3 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 3 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Moles, units and stoichiometry: from a mass of Si to atoms, and from a balanced
 equation to the SiO2 grown on a wafer. Every number on the Class 3 slides and in

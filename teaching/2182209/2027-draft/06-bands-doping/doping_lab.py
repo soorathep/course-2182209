@@ -1,4 +1,4 @@
-"""Class 6 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 6 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Energy bands and doping of Si. Every number on the Class 6 slides and in Lab 6 comes
 from this module.

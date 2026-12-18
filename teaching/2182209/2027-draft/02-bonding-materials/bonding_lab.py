@@ -1,4 +1,4 @@
-"""Class 2 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 2 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Bonding, structure and properties: why a chip needs a metal, a semiconductor and an
 insulator. Every number on the Class 2 slides and in Lab 2 comes from this module.

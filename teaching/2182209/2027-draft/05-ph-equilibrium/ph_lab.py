@@ -1,4 +1,4 @@
-"""Class 5 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 5 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Acids, bases, pH and equilibrium. Every number on the Class 5 slides and in Lab 5
 comes from this module.

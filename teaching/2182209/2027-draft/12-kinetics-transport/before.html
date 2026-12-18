@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>2182209 · Class 12 · Before class · Electrode kinetics and mass transport</title><style>
+<meta name="robots" content="noindex"><title>2182209 · Semester 2/2026 · Class 12 · Before class · Electrode kinetics and mass transport</title><style>
 :root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -48,10 +48,28 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 .q{margin:12px 0 4px;font-weight:600}.key{background:#fdf6e9;border-left:4px solid var(--amber);border-radius:6px;padding:8px 12px;margin:10px 0}
 .time{float:right;font-size:13px;color:var(--slate);font-weight:400}.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px}
 .answers-note{font-size:14px;color:var(--slate)}
+#essentials{border-top:4px solid var(--teal);break-inside:avoid}
+#essentials h3{margin-top:10px}
+@media screen and (max-width:640px){
+  header h1{font-size:25px}
+  .card{padding:14px;overflow-wrap:anywhere}
+  table{display:block;overflow-x:auto;white-space:normal}
+  th,td{min-width:72px;overflow-wrap:normal}
+  .time{float:none;display:block}
+  .nav a{padding:5px 0;font-size:16px}
+}
 @page{size:A4;margin:14mm 12mm}
-@media print{.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+@media print{body{font-size:15px;line-height:1.42}#full-notes{break-before:page}.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head>
-<body><main><header><div class="kicker">2182209 · Class 12 · Before class</div><h1>Electrode kinetics and mass transport</h1><div class="sub">About 30 minutes. Read it before Class 12, try the questions, and bring what is still unclear.</div><div class="nav"><a href="class12-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div></header>
+<body><main><header><div class="kicker">2182209 · Semester 2/2026 · Class 12 · Before class</div><h1>Electrode kinetics and mass transport</h1><div class="sub">Start with the 5–10 minute warm-up for Class 12. Allow about 30 minutes for the full notes. Bring one question to class.</div><nav class="nav"><a href="../start.html">Start Here</a><a href="../">All classes</a><a href="#full-notes">Jump to full notes</a></nav><div class="nav"><a href="class12-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div><p class="note nav">For larger slides, turn your phone sideways or use a larger screen.</p></header>
+
+    <section id="essentials" class="card">
+      <h2>Before Class Essentials <span class="time">5–10 min</span></h2>
+      <h3>Read the sign and size of a plating current</h3><p>Current density j is current divided by electrode area. This course uses a negative sign for reduction. The magnitude tells you how quickly charge reaches each square centimeter. Copper ions must also reach that surface from the solution.</p>
+      <div class="key"><b>Worked example</b><p>A plating current of −24 mA over 6.0 cm² gives j = −4.0 mA/cm². If the surface consumes Cu²⁺ faster than fresh ions arrive, the local concentration falls and ion transport can limit the rate.</p></div>
+      <h3>Try it yourself</h3><p>A bath can supply enough Cu²⁺ for a maximum copper current of 5.0 mA/cm² in magnitude. Can a 6.0 cm² electrode sustain −42 mA from copper plating alone? Find the maximum current magnitude.</p><details><summary>Check your reasoning</summary><p>The requested magnitude is 42 mA ÷ 6.0 cm² = 7.0 mA/cm². The bath supports only (5.0 mA/cm²)(6.0 cm²) = 30 mA of copper current. Faster ion delivery, for example through stirring, could raise this limit.</p></details>
+    </section>
+    <h2 id="full-notes">Full notes</h2>
 <section class="card"><div class="hd"><h2>The question for Class 12 <span class='time'>3 min</span></h2><p>Class 9 told us whether a reaction can go. A plating engineer also needs to know how fast it goes, and what it costs to make it go faster. Class 12 has two answers: the reaction at the surface needs an extra push in voltage, and the ions must reach the surface in time.</p></div></section><section class="card"><div class="hd"><h2>Current density is a rate <span class='time'>5 min</span></h2><p>Every Cu atom plated takes 2 electrons, so the current tells you how fast Cu is plated. Per unit area, the <b>current density</b> j (in mA/cm²) is a reaction rate:</p>
 </div><div class="key">rate in mol per cm² per s = j / (nF)</div>
 <p>In this course, cathodic currents (reduction, as in plating) are written negative.</p></section><section class="card"><div class="hd"><h2>Overpotential: the extra push <span class='time'>7 min</span></h2><p>At the Nernst potential E<sub>eq</sub> (Class 9) there is no net current. Recall Class 5: at equilibrium the reaction does not stop; it runs both ways at equal rates. At an electrode, Cu<sup>2+</sup> + 2e<sup>−</sup> ⇌ Cu still runs both ways. The current that flows each way at equilibrium is the <b>exchange current density</b> j<sub>0</sub>.</p>
@@ -69,5 +87,5 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <p class="q">6. Name one way to raise the limiting current.</p><details><summary>Answer</summary>Stir or spin; raise the concentration; warm the bath.</details>
 <p>If you got 5 or 6 right, you are ready. If not, reread the section on overpotential.</p></section><section class="card"><div class="hd"><h2>Words to know</h2><p><b>current density j</b> · <b>overpotential η</b> · <b>exchange current density j<sub>0</sub></b> · <b>Butler-Volmer equation</b> · <b>Tafel slope</b> · <b>diffusion layer δ</b> · <b>limiting current j<sub>lim</sub></b>.</p>
 <p>Want more? OpenStax <i>Chemistry 2e</i>, Section 12.5 (Collision theory and activation energy), free online.</p></div></section>
-<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · draft for 2027</p>
+<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · Semester 2/2026</p>
 </main></body></html>

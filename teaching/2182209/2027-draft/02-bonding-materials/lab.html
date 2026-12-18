@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -70,8 +78,16 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 2 · Lab</div><h1>Choosing materials for a chip with numbers</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 2 · Lab</div><h1>Choosing materials for a chip with numbers</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 
 <section class="card"><h2>How this lab works</h2>
@@ -144,22 +160,32 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
  <textarea id="e6"></textarea><button data-save="6a">Save</button></div>
 </section>
 
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 2</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="bonding_lab.py">bonding_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 2 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 2</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="bonding_lab.py">bonding_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 2 Exit Ticket</h2>
+<p class="prompt">Graphite and silicon dioxide both have covalent bonds. Why can graphite carry current along its layers while silicon dioxide insulates a wire?</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=2" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=2#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"EN":{"H":2.1,"C":2.5,"N":3.0,"O":3.5,"F":4.0,"Li":1.0,"Na":0.9,"Al":1.5,"Si":1.8,"Cl":3.0,"Cu":1.9},"metals":["Al","Cu","Li","Na"],"pairs":[{"a":"Cu","b":"Cu","dEN":0.0,"kind":"metallic"},{"a":"Si","b":"Si","dEN":0.0,"kind":"nonpolar covalent"},{"a":"C","b":"C","dEN":0.0,"kind":"nonpolar covalent"},{"a":"Si","b":"O","dEN":1.7,"kind":"polar covalent"},{"a":"Na","b":"Cl","dEN":2.1,"kind":"ionic"},{"a":"Li","b":"F","dEN":3.0,"kind":"ionic"}],"rho":[{"material":"Cu","rho":1.68e-08,"bonding":"metallic","class":"conductor","note":"wires and vias in chips"},{"material":"Al","rho":2.65e-08,"bonding":"metallic","class":"conductor","note":"chip wiring before Cu"},{"material":"W","rho":5.6e-08,"bonding":"metallic","class":"conductor","note":"contacts to the transistors"},{"material":"graphite","rho":1e-05,"bonding":"covalent layers","class":"conductor","note":"order of magnitude; depends on direction"},{"material":"Si (pure)","rho":2300.0,"bonding":"covalent network","class":"semiconductor","note":"intrinsic, 300 K; doping lowers it (Class 6)"},{"material":"SiO2 (amorphous)","rho":1e+16,"bonding":"covalent network","class":"insulator","note":"order of magnitude"}],"orders_SiO2_Cu":23.774690718274137,"line":{"L":0.001,"w":1e-07,"t":2e-07},"lines":[{"material":"Cu","rho":1.68e-08,"R":840.0000000000002,"vs_Cu":1.0},{"material":"Al","rho":2.65e-08,"R":1325.0000000000002,"vs_Cu":1.5773809523809523},{"material":"W","rho":5.6e-08,"R":2800.0000000000005,"vs_Cu":3.333333333333333}],"leak":{"R":1e+21,"I":1e-21,"t":1e-07,"area":1e-12,"V":1.0},"cells":[{"lattice":"face-centered cubic","a_nm":0.3615,"corner":8,"face":6,"inside":0,"name":"Cu","atoms":4.0},{"lattice":"body-centered cubic","a_nm":0.3165,"corner":8,"face":0,"inside":1,"name":"W","atoms":2.0},{"lattice":"diamond cubic","a_nm":0.5431,"corner":8,"face":6,"inside":4,"name":"Si","atoms":8.0}],"silica":{"quartz":2.65,"fused":2.2,"percent_lower":16.981132075471688}},"lab":{"pairs":{"Si-O":{"a":"Si","b":"O","dEN":1.7,"kind":"polar covalent"},"Na-Cl":{"a":"Na","b":"Cl","dEN":2.1,"kind":"ionic"},"Cu-Cu":{"a":"Cu","b":"Cu","dEN":0.0,"kind":"metallic"}},"rho":[{"material":"Cu","rho":1.68e-08,"bonding":"metallic","class":"conductor","note":"wires and vias in chips"},{"material":"Al","rho":2.65e-08,"bonding":"metallic","class":"conductor","note":"chip wiring before Cu"},{"material":"W","rho":5.6e-08,"bonding":"metallic","class":"conductor","note":"contacts to the transistors"},{"material":"graphite","rho":1e-05,"bonding":"covalent layers","class":"conductor","note":"order of magnitude; depends on direction"},{"material":"Si (pure)","rho":2300.0,"bonding":"covalent network","class":"semiconductor","note":"intrinsic, 300 K; doping lowers it (Class 6)"},{"material":"SiO2 (amorphous)","rho":1e+16,"bonding":"covalent network","class":"insulator","note":"order of magnitude"}],"orders_SiO2_Cu":23.774690718274137,"orders_Si_Cu":11.13641855429173,"line":{"L":0.001,"w":1e-07,"t":2e-07},"R_Cu":840.0000000000002,"R_Al":1325.0000000000002,"R_W":2800.0000000000005,"R_Cu_half_width":1680.0000000000005,"cells":{"Cu":4.0,"W":2.0,"Si":8.0},"silica":{"quartz":2.65,"fused":2.2,"percent_lower":16.981132075471688}}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=2";
 const C={teal:"#0F6E6B",amber:"#E29A2D",rust:"#BE654C",graphite:"#333F4A",mist:"#B9C1C6",sand:"#DFC98F",ink:"#1C242B",slate:"#66727C"};
 const $=id=>document.getElementById(id);
 const fmt=(x,d=0)=>x==null||!isFinite(x)?"–":Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -181,7 +207,6 @@ $("lm").onchange=drawW;$("lw").oninput=drawW;
 /* steps */
 const ORDER=["1a","1b","2a","3a","3b","3c","4a","5a","6a"];
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -214,8 +239,7 @@ function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?";
  `3. Predicted Al wire: ${ST.p3||"?"}. R Cu = ${ST.c3a||"?"} ohm; R Al = ${ST.c3b||"?"} ohm; R Cu at 50 nm = ${ST.c3c||"?"} ohm`,
  `4. Atoms per cell: Cu ${ST.c4a||"?"}, Si ${ST.c4b||"?"}`,
  `5. Fused silica less dense by ${ST.c5a||"?"}%; why: ${sel("c5b",{b:"no long-range order, packs less tightly"})}`,`6. ${ST.e6||"?"}`].join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 
 /* restore */

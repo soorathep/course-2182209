@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import json
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -128,6 +130,35 @@ def check_docs(root):
                     f"{name}: invalid Word document")
 
 
+def check_semester(root, pages):
+    source = Path(__file__).resolve().parents[1]
+    edition = (source / "portal/lib/exit-ticket-edition.ts").read_text(encoding="utf-8")
+    questions, _ = json.JSONDecoder().raw_decode(edition.split("const questions = ", 1)[1])
+    directory = root / DRAFT
+    form = (directory / "exit.html").read_text(encoding="utf-8")
+    prompts, _ = json.JSONDecoder().raw_decode(form.split("const questions = ", 1)[1])
+    require(questions == prompts and len(set(prompts)) == len(prompts) == 14, "Check the 14 portal and Pages prompts")
+    require({"ticket-form", "f", "feedback"} <= pages[f"{DRAFT}/exit.html"].targets, "Missing ticket or feedback form")
+    home = pages[f"{DRAFT}/index.html"]
+    base = SITE + DRAFT + "/"
+    for n, question in enumerate(questions, 1):
+        folders = list(directory.glob(f"{n:02d}-*/"))
+        require(len(folders) == 1, f"Class {n}: expected one class folder")
+        folder = folders[0]
+        key = f"{DRAFT}/{folder.name}/"
+        exit_url = f"{base}exit.html?s={n}"
+        for url in (exit_url, exit_url + "#feedback", base + folder.name + "/before.html#essentials"):
+            require(("a", "href", url) in home.links, f"Class {n}: missing schedule link {url}")
+        for name in ("slides.html", "lab.html"):
+            content = (folder / name).read_text(encoding="utf-8")
+            require(escape(question, quote=False) in content and exit_url + '"' in content,
+                    f"Class {n}: inconsistent ticket question or URL in {name}")
+        require("essentials" in pages[key + "before.html"].targets, f"Class {n}: missing Essentials")
+        recording = json.loads((folder / "narration.json").read_text(encoding="utf-8"))
+        for slide in recording["slides"]:
+            require((folder / slide["file"]).is_file(), f"Class {n}: missing audio for slide {slide['n']}")
+
+
 def check(root):
     files = public_files(root)
     pages = {}
@@ -136,6 +167,7 @@ def check(root):
             address = SITE + name.removesuffix("index.html")
             pages[name] = Page(root / name, address)
     resolve_links(pages, files)
+    check_semester(root, pages)
     home = pages["classic/index.html"]
     for name in DOCS:
         require(("a", "href", BASE + name) in home.links, f"Home: missing download {name}")

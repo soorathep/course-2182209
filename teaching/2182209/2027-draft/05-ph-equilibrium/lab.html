@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -70,8 +78,16 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 5 · Lab</div><h1>pH and a shifting equilibrium</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 5 · Lab</div><h1>pH and a shifting equilibrium</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
 <p>You compare acidities on the pH scale, find [OH<sup>−</sup>] from K<sub>w</sub>, dilute an acid until water takes over, and shift a counting model of equilibrium. Write each prediction before you look; the next step stays locked until you do. After two tries the expected value is shown.</p>
@@ -122,22 +138,32 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
 <div class="step" data-step="4a"><span class="tag e">EXPLAIN</span>A classmate says "at equilibrium the reaction has stopped, and A equals B". Correct both parts with numbers from Task 3.
  <textarea id="e4"></textarea><button data-save="4a">Save</button></div>
 </section>
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 5</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="ph_lab.py">ph_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 5 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 5</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="ph_lab.py">ph_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 5 Exit Ticket</h2>
+<p class="prompt">A rinse changes from pH 5 to pH 3. In the dilute model, how does the H⁺ concentration change, and why?</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=5" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=5#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"samples":[{"s":"A","h":0.01,"pH":2.0,"oh":1e-12},{"s":"B","h":0.001,"pH":3.0,"oh":1e-11},{"s":"C","h":0.0001,"pH":4.0,"oh":9.999999999999999e-11}],"water":{"h":1e-07,"pH":7.0},"ratio_2_4":100,"series":[{"k":0,"c":0.1,"pH_simple":1.0,"pH":0.9999999999995657},{"k":1,"c":0.01,"pH_simple":2.0,"pH":1.9999999999565705},{"k":2,"c":0.001,"pH_simple":3.0,"pH":2.9999999956570553},{"k":3,"c":0.0001,"pH_simple":4.0,"pH":3.9999995657061693},{"k":4,"c":1e-05,"pH_simple":5.0,"pH":4.999956577064779},{"k":5,"c":1e-06,"pH_simple":6.0,"pH":5.995720788643735},{"k":6,"c":1.0000000000000001e-07,"pH_simple":7.0,"pH":6.791012359750021},{"k":7,"c":1e-08,"pH_simple":8.0,"pH":6.978294313542888},{"k":8,"c":1e-09,"pH_simple":9.0,"pH":6.997828536638184},{"k":9,"c":1e-10,"pH_simple":10.0,"pH":6.999782852768096}],"eq12":{"round":0,"A":8,"B":4,"fwd":2.0,"rev":2.0},"after":[{"round":0,"A":16,"B":4,"fwd":4.0,"rev":2.0},{"round":1,"A":14.0,"B":6.0,"fwd":3.5,"rev":3.0},{"round":2,"A":13.5,"B":6.5,"fwd":3.375,"rev":3.25},{"round":3,"A":13.375,"B":6.625,"fwd":3.34375,"rev":3.3125},{"round":4,"A":13.34375,"B":6.65625,"fwd":3.3359375,"rev":3.328125},{"round":5,"A":13.3359375,"B":6.6640625,"fwd":3.333984375,"rev":3.33203125},{"round":6,"A":13.333984375,"B":6.666015625,"fwd":3.33349609375,"rev":3.3330078125},{"round":7,"A":13.33349609375,"B":6.66650390625,"fwd":3.3333740234375,"rev":3.333251953125},{"round":8,"A":13.3333740234375,"B":6.6666259765625,"fwd":3.333343505859375,"rev":3.33331298828125},{"round":9,"A":13.333343505859375,"B":6.666656494140625,"fwd":3.3333358764648438,"rev":3.3333282470703125},{"round":10,"A":13.333335876464844,"B":6.666664123535156,"fwd":3.333333969116211,"rev":3.333332061767578},{"round":11,"A":13.333333969116211,"B":6.666666030883789,"fwd":3.3333334922790527,"rev":3.3333330154418945},{"round":12,"A":13.333333492279053,"B":6.666666507720947,"fwd":3.333333373069763,"rev":3.3333332538604736}],"eq20":{"K":0.5,"A":13.333333333333334,"B":6.666666666666666},"eq12_eq":{"K":0.5,"A":8.0,"B":4.0}},"lab":{"samples":[{"s":"A","h":0.01,"pH":2.0},{"s":"B","h":0.001,"pH":3.0},{"s":"C","h":0.0001,"pH":4.0}],"ratio_2_4":100,"pH_0p01_x10":3.0,"oh_at_pH3":1e-11,"series":[{"k":0,"c":0.1,"pH_simple":1.0,"pH":0.9999999999995657},{"k":1,"c":0.01,"pH_simple":2.0,"pH":1.9999999999565705},{"k":2,"c":0.001,"pH_simple":3.0,"pH":2.9999999956570553},{"k":3,"c":0.0001,"pH_simple":4.0,"pH":3.9999995657061693},{"k":4,"c":1e-05,"pH_simple":5.0,"pH":4.999956577064779},{"k":5,"c":1e-06,"pH_simple":6.0,"pH":5.995720788643735},{"k":6,"c":1.0000000000000001e-07,"pH_simple":7.0,"pH":6.791012359750021},{"k":7,"c":1e-08,"pH_simple":8.0,"pH":6.978294313542888},{"k":8,"c":1e-09,"pH_simple":9.0,"pH":6.997828536638184},{"k":9,"c":1e-10,"pH_simple":10.0,"pH":6.999782852768096}],"pH_1e8":6.978294313542888,"start":{"round":0,"A":8,"B":4,"fwd":2.0,"rev":2.0},"after1":{"round":1,"A":14.0,"B":6.0,"fwd":3.5,"rev":3.0},"rounds":[{"round":0,"A":16,"B":4,"fwd":4.0,"rev":2.0},{"round":1,"A":14.0,"B":6.0,"fwd":3.5,"rev":3.0},{"round":2,"A":13.5,"B":6.5,"fwd":3.375,"rev":3.25},{"round":3,"A":13.375,"B":6.625,"fwd":3.34375,"rev":3.3125},{"round":4,"A":13.34375,"B":6.65625,"fwd":3.3359375,"rev":3.328125},{"round":5,"A":13.3359375,"B":6.6640625,"fwd":3.333984375,"rev":3.33203125},{"round":6,"A":13.333984375,"B":6.666015625,"fwd":3.33349609375,"rev":3.3330078125},{"round":7,"A":13.33349609375,"B":6.66650390625,"fwd":3.3333740234375,"rev":3.333251953125},{"round":8,"A":13.3333740234375,"B":6.6666259765625,"fwd":3.333343505859375,"rev":3.33331298828125},{"round":9,"A":13.333343505859375,"B":6.666656494140625,"fwd":3.3333358764648438,"rev":3.3333282470703125},{"round":10,"A":13.333335876464844,"B":6.666664123535156,"fwd":3.333333969116211,"rev":3.333332061767578},{"round":11,"A":13.333333969116211,"B":6.666666030883789,"fwd":3.3333334922790527,"rev":3.3333330154418945},{"round":12,"A":13.333333492279053,"B":6.666666507720947,"fwd":3.333333373069763,"rev":3.3333332538604736},{"round":13,"A":13.333333373069763,"B":6.666666626930237,"fwd":3.333333343267441,"rev":3.3333333134651184},{"round":14,"A":13.33333334326744,"B":6.666666656732559,"fwd":3.33333333581686,"rev":3.3333333283662796},{"round":15,"A":13.33333333581686,"B":6.66666666418314,"fwd":3.333333333954215,"rev":3.33333333209157},{"round":16,"A":13.333333333954215,"B":6.666666666045785,"fwd":3.3333333334885538,"rev":3.3333333330228925},{"round":17,"A":13.333333333488554,"B":6.666666666511446,"fwd":3.3333333333721384,"rev":3.333333333255723},{"round":18,"A":13.333333333372138,"B":6.666666666627862,"fwd":3.3333333333430346,"rev":3.333333333313931},{"round":19,"A":13.333333333343035,"B":6.666666666656965,"fwd":3.3333333333357587,"rev":3.3333333333284827},{"round":20,"A":13.333333333335759,"B":6.666666666664241,"fwd":3.3333333333339397,"rev":3.3333333333321207},{"round":21,"A":13.33333333333394,"B":6.66666666666606,"fwd":3.333333333333485,"rev":3.33333333333303},{"round":22,"A":13.333333333333485,"B":6.666666666666515,"fwd":3.3333333333333712,"rev":3.3333333333332575},{"round":23,"A":13.333333333333371,"B":6.666666666666629,"fwd":3.333333333333343,"rev":3.3333333333333144},{"round":24,"A":13.333333333333343,"B":6.666666666666657,"fwd":3.3333333333333357,"rev":3.3333333333333286},{"round":25,"A":13.333333333333336,"B":6.666666666666664,"fwd":3.333333333333334,"rev":3.333333333333332},{"round":26,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":27,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":28,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":29,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":30,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":31,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":32,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":33,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":34,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":35,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":36,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":37,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":38,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333},{"round":39,"A":13.333333333333332,"B":6.666666666666667,"fwd":3.333333333333333,"rev":3.3333333333333335},{"round":40,"A":13.333333333333334,"B":6.666666666666666,"fwd":3.3333333333333335,"rev":3.333333333333333}],"eq20":{"K":0.5,"A":13.333333333333334,"B":6.666666666666666}}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=5";
 const KEY="lab5-2027-v1";
 const ORDER=["1a", "1b", "2a", "2b", "3a", "3b", "4a"];
 const SAVES={"1a": {"radio": "p1"}, "4a": {"text": "e4"}};
@@ -150,7 +176,6 @@ try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const L=R.lab;
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -187,8 +212,7 @@ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=b.da
  markDone(id)});
 document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;const ok=CHECKS[id]();if(ok)markDone(id);else save()});
 function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?",v=id=>ST[id]||"?";$("sum").textContent=SUMMARY(v,sel).join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 Object.values(SAVES).forEach(sv=>{if(sv.radio&&ST[sv.radio]){const r=document.querySelector(`input[name="${sv.radio}"][value="${ST[sv.radio]}"]`);if(r)r.checked=true}});
 RESTORE.forEach(id=>{if(ST[id]!=null&&$(id))$(id).value=ST[id]});

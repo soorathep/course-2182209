@@ -1,4 +1,4 @@
-"""Class 1 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 1 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Atoms, ions and the materials of a chip. Every number on the Class 1 slides and
 in Lab 1 comes from this module.

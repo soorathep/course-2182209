@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -71,11 +79,19 @@ button.ghost.on{background:var(--teal);color:#fff}
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 14 · Lab</div><h1>Review stations</h1>
-<div class="sub">About 60 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 14 · Lab</div><h1>Review stations</h1>
+<div class="sub">About 60 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
-<p>Three stations review Classes 1 to 13. Work through them in any order your instructor gives; each takes about 20 minutes. Write down which class each formula came from. The next step stays locked until you finish the one before it; after two tries the expected value is shown.</p>
+<p>Three stations review Classes 1 to 13. Work through them in any order your instructor gives; each takes about 20 minutes. Write down which class each formula came from. Each station opens on its own; inside a station, the second step stays locked until you finish the first. The Explain step opens when all three stations are done. After two tries the expected value is shown.</p>
 <p class="note"><b>What runs where.</b> The expected values come from <a href="review_checks.py">review_checks.py</a>, computed in advance. No Python is installed or run on your device. To run the Python yourself, open the slides and press D, or run review_checks.py in desktop Python.</p>
 <p class="note">The lock order is Station 1, 2, 3. If your group starts at Station 2 or 3, read and work it on paper first, then enter the answers when you reach it here.</p></section>
 <section class="card" id="data"><h2>Data</h2>
@@ -125,24 +141,35 @@ button.ghost.on{background:var(--teal);color:#fff}
 <div class="step" data-step="4a"><span class="tag e">EXPLAIN</span>Pick one number from each station. For each, say which class its formula came from and what it tells an engineer making or powering a chip.
  <textarea id="e5"></textarea><button data-save="4a">Save</button></div>
 </section>
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 14</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="review_checks.py">review_checks.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 14 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 14</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="review_checks.py">review_checks.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 14 Exit Ticket</h2>
+<p class="prompt">A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery.</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=14" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=14#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"grid":{"0.1|1":{"P":0.1,"t":1,"E_J":0.1,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.1|5":{"P":0.1,"t":5,"E_J":0.5,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.1|60":{"P":0.1,"t":60,"E_J":6.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.1|600":{"P":0.1,"t":600,"E_J":60.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.1|3600":{"P":0.1,"t":3600,"E_J":360.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.5|1":{"P":0.5,"t":1,"E_J":0.5,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.5|5":{"P":0.5,"t":5,"E_J":2.5,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.5|60":{"P":0.5,"t":60,"E_J":30.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.5|600":{"P":0.5,"t":600,"E_J":300.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"0.5|3600":{"P":0.5,"t":3600,"E_J":1800.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":true,"ok":false}}},"1|1":{"P":1.0,"t":1,"E_J":1.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"1|5":{"P":1.0,"t":5,"E_J":5.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"1|60":{"P":1.0,"t":60,"E_J":60.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"1|600":{"P":1.0,"t":600,"E_J":600.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"1|3600":{"P":1.0,"t":3600,"E_J":3600.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":false,"ok":false}}},"2|1":{"P":2.0,"t":1,"E_J":2.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"2|5":{"P":2.0,"t":5,"E_J":10.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"2|60":{"P":2.0,"t":60,"E_J":120.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"2|600":{"P":2.0,"t":600,"E_J":1200.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"2|3600":{"P":2.0,"t":3600,"E_J":7200.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":false,"ok":false}}},"3|1":{"P":3.0,"t":1,"E_J":3.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"3|5":{"P":3.0,"t":5,"E_J":15.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"3|60":{"P":3.0,"t":60,"E_J":180.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"3|600":{"P":3.0,"t":600,"E_J":1800.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":false,"ok":false}}},"3|3600":{"P":3.0,"t":3600,"E_J":10800.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":false,"ok":false}}},"5|1":{"P":5.0,"t":1,"E_J":5.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"5|5":{"P":5.0,"t":5,"E_J":25.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"5|60":{"P":5.0,"t":60,"E_J":300.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"5|600":{"P":5.0,"t":600,"E_J":3000.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":false,"ok":false}}},"5|3600":{"P":5.0,"t":3600,"E_J":18000.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":false,"power_ok":false,"ok":false}}}},"K":0.059159349685721514,"F":96485.33212,"atoms_si":4.994023465124319e+22,"ni":14500000000.0},"lab":{"s1":{"cu2_electrons":27,"p":21024.9999999558,"rho":0.4623340055142944,"rho_i":235217.97906390665,"ratio":508762.0124378548,"frac":2.0023934748875001e-07},"s2":{"Q":60.0,"m_mg":17.78241274918462,"h_um":1.9846442800429258,"E_001":0.2808406503142785,"bath_sp":"Cu2+"},"s3":{"pulse":{"P":3.0,"t":5.0,"E_J":15.0,"fits":{"EDLC":{"energy_ok":true,"power_ok":true,"ok":true},"battery":{"energy_ok":true,"power_ok":false,"ok":false}}},"long":{"P":0.1,"t":3600.0,"E_J":360.0,"fits":{"EDLC":{"energy_ok":false,"power_ok":true,"ok":false},"battery":{"energy_ok":true,"power_ok":true,"ok":true}}},"edlc":{"C":4.4,"V":2.7,"Pmax":5.0,"E_J":16.038000000000004},"bat":{"Ah":0.1,"V":3.7,"E_J":1332.0000000000002,"Pmax":0.7400000000000001},"table_P":[0.1,0.5,1.0,2.0,3.0,5.0],"table_t":[1,5,60,600,3600]}}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=14";
 const KEY="lab14-2027-v1";
 const ORDER=["1a", "1b", "2a", "2b", "3a", "3b", "4a"];
+const GROUPS=[["1a", "1b"], ["2a", "2b"], ["3a", "3b"], ["4a"]];
 const SAVES={"4a": {"text": "e5"}};
 const RESTORE=["e5", "c1a", "c1b", "c1c", "c1d", "c1e", "c1f", "c2a", "c2b", "c2c", "c2d", "c2e", "c3a", "c3b", "c3c", "c3d", "c3e", "c3f"];
 
@@ -152,8 +179,7 @@ let ST={};
 try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const L=R.lab;
-function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
+function refresh(){const G=(typeof GROUPS!=="undefined"&&GROUPS)?GROUPS:[ORDER];G.forEach((g,gi)=>{let open=(G.length===1||gi<G.length-1)?true:G.slice(0,-1).flat().every(id=>ST["done_"+id]);g.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false})});
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -189,8 +215,7 @@ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=b.da
  markDone(id)});
 document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;const ok=CHECKS[id]();if(ok)markDone(id);else save()});
 function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?",v=id=>ST[id]||"?";$("sum").textContent=SUMMARY(v,sel).join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 Object.values(SAVES).forEach(sv=>{if(sv.radio&&ST[sv.radio]){const r=document.querySelector(`input[name="${sv.radio}"][value="${ST[sv.radio]}"]`);if(r)r.checked=true}});
 RESTORE.forEach(id=>{if(ST[id]!=null&&$(id))$(id).value=ST[id]});

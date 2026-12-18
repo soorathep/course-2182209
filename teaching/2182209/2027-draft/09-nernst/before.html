@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>2182209 · Class 9 · Before class · Cell potentials and the Nernst equation</title><style>
+<meta name="robots" content="noindex"><title>2182209 · Semester 2/2026 · Class 9 · Before class · Cell potentials and the Nernst equation</title><style>
 :root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -48,10 +48,28 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 .q{margin:12px 0 4px;font-weight:600}.key{background:#fdf6e9;border-left:4px solid var(--amber);border-radius:6px;padding:8px 12px;margin:10px 0}
 .time{float:right;font-size:13px;color:var(--slate);font-weight:400}.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px}
 .answers-note{font-size:14px;color:var(--slate)}
+#essentials{border-top:4px solid var(--teal);break-inside:avoid}
+#essentials h3{margin-top:10px}
+@media screen and (max-width:640px){
+  header h1{font-size:25px}
+  .card{padding:14px;overflow-wrap:anywhere}
+  table{display:block;overflow-x:auto;white-space:normal}
+  th,td{min-width:72px;overflow-wrap:normal}
+  .time{float:none;display:block}
+  .nav a{padding:5px 0;font-size:16px}
+}
 @page{size:A4;margin:14mm 12mm}
-@media print{.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+@media print{body{font-size:15px;line-height:1.42}#full-notes{break-before:page}.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head>
-<body><main><header><div class="kicker">2182209 · Class 9 · Before class</div><h1>Cell potentials and the Nernst equation</h1><div class="sub">About 30 minutes. Read it before Class 9, try the questions, and bring what is still unclear.</div><div class="nav"><a href="class09-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div></header>
+<body><main><header><div class="kicker">2182209 · Semester 2/2026 · Class 9 · Before class</div><h1>Cell potentials and the Nernst equation</h1><div class="sub">Start with the 5–10 minute warm-up for Class 9. Allow about 30 minutes for the full notes. Bring one question to class.</div><nav class="nav"><a href="../start.html">Start Here</a><a href="../">All classes</a><a href="#full-notes">Jump to full notes</a></nav><div class="nav"><a href="class09-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div><p class="note nav">For larger slides, turn your phone sideways or use a larger screen.</p></header>
+
+    <section id="essentials" class="card">
+      <h2>Before Class Essentials <span class="time">5–10 min</span></h2>
+      <h3>Build the reaction quotient and predict the voltage</h3><p>For Zn + Cu²⁺ → Zn²⁺ + Cu, the reaction quotient Q compares the dissolved product with the dissolved reactant. In the dilute model, Q = [Zn²⁺]/[Cu²⁺]. The pure metals drop out. At 25 °C, this two-electron cell follows E = 1.10 V − (0.0296 V) log₁₀ Q.</p>
+      <div class="key"><b>Worked example</b><p>If [Zn²⁺] = 0.100 M and [Cu²⁺] = 0.0100 M, Q = 10. Since log₁₀ 10 = 1, E = 1.10 V − 0.0296 V ≈ 1.07 V.</p></div>
+      <h3>Try it yourself</h3><p>Swap the concentrations so [Zn²⁺] = 0.0100 M and [Cu²⁺] = 0.100 M. Find Q and its logarithm. Will the voltage rise above 1.10 V or fall below it?</p><details><summary>Check your reasoning</summary><p>Q = 0.100 = 10⁻¹, so log₁₀ Q = −1. Subtracting a negative term gives E = 1.10 V + 0.0296 V ≈ 1.13 V. A higher proportion of the reactant Cu²⁺ favors the forward reaction.</p></details>
+    </section>
+    <h2 id="full-notes">Full notes</h2>
 <section class="card"><div class="hd"><h2>The question for Class 9 <span class='time'>3 min</span></h2><p>Class 7 put the metals in an order, and Class 8 said the Daniell cell gives about 1.10 V. Class 9 turns the order into numbers, explains the 1.10 V, links it to the Gibbs energy of the reaction, and shows how the potential shifts when the concentration changes. All of this matters in a plating bath, where the Cu<sup>2+</sup> concentration falls as Cu is used.</p></div></section><section class="card"><div class="hd"><h2>Voltage is energy per charge <span class='time'>5 min</span></h2><p>A <b>volt</b> is a joule per coulomb: 1 V = 1 J/C. A cell of 1.10 V gives each coulomb of charge that passes through the wire up to 1.10 J of energy.</p>
 <p>One mole of electrons carries a charge called the <b>Faraday constant</b>:</p></div>
 <div class="key">F = N<sub>A</sub> × e = 6.022 × 10<sup>23</sup> × 1.602 × 10<sup>−19</sup> C = 96 485 C/mol</div>
@@ -74,5 +92,5 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <p class="q">6. log<sub>10</sub>(0.001) = ?</p><details><summary>Answer</summary>−3.</details>
 <p>If you got 5 or 6 right, you are ready. If not, reread the section on the reference electrode.</p></section><section class="card"><div class="hd"><h2>Words to know</h2><p><b>volt, J/C</b> · <b>Faraday constant F</b> · <b>standard hydrogen electrode (SHE)</b> · <b>standard reduction potential E°</b> · <b>cell potential E°<sub>cell</sub></b> · <b>Gibbs energy ΔG°</b> · <b>Nernst equation, Q</b>.</p>
 <p>Want more? OpenStax <i>Chemistry 2e</i>, Section 17.3 (Electrode and cell potentials), free online.</p></div></section>
-<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · draft for 2027</p>
+<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · Semester 2/2026</p>
 </main></body></html>

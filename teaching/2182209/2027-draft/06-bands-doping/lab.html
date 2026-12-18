@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -70,8 +78,16 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 6 · Lab</div><h1>Doping a silicon wafer</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 6 · Lab</div><h1>Doping a silicon wafer</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 <section class="card"><h2>How this lab works</h2>
 <p>You decide what P and B do in Si, check that doped Si is neutral, find how few dopant atoms are needed, and calculate how they change the carriers and the resistivity. Write each prediction before you look; the next step stays locked until you do. After two tries the expected value is shown.</p>
@@ -124,22 +140,32 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
 <div class="step" data-step="5a"><span class="tag e">EXPLAIN</span>Explain to a classmate why adding one P atom per five million Si atoms changes the resistivity so much, and why the wafer is still neutral. Use numbers from this lab.
  <textarea id="e5"></textarea><button data-save="5a">Save</button></div>
 </section>
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 6</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="doping_lab.py">doping_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 6 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 6</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="doping_lab.py">doping_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 6 Exit Ticket</h2>
+<p class="prompt">Why does adding phosphorus to silicon increase the number of mobile electrons while the crystal stays electrically neutral?</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=6" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=6#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"gaps":[{"m":"Cu","Eg":0.0,"cls":"conductor"},{"m":"Ge","Eg":0.66,"cls":"semiconductor"},{"m":"Si","Eg":1.12,"cls":"semiconductor"},{"m":"GaAs","Eg":1.42,"cls":"semiconductor"},{"m":"diamond","Eg":5.5,"cls":"insulator"},{"m":"SiO2","Eg":9.0,"cls":"insulator"}],"ni":14500000000.0,"mu_n":1350.0,"mu_p":480.0,"q":1.602176634e-19,"atoms_si":4.994023465124319e+22,"frac_ni":2.9034705385868753e-13,"roles":[{"el":"P","role":"donor","type":"n-type","majority":"electron","extra":1},{"el":"As","role":"donor","type":"n-type","majority":"electron","extra":1},{"el":"B","role":"acceptor","type":"p-type","majority":"hole","extra":-1},{"el":"Al","role":"acceptor","type":"p-type","majority":"hole","extra":-1}],"intrinsic":{"N":0,"kind":"n","n":14500000000.0,"p":14500000000.0,"np":2.1025e+20,"sigma":4.251375698319e-06,"rho":235217.97906390665},"table":[{"N":100000000000000.0,"kind":"n","n":100000002102499.95,"p":2102499.9557949393,"np":2.1025e+20,"sigma":0.021629385175449465,"rho":46.23339923388367},{"N":1e+16,"kind":"n","n":1.0000000000021024e+16,"p":21024.9999999558,"np":2.1025e+20,"sigma":2.1629384559061644,"rho":0.4623340055142944},{"N":1e+18,"kind":"n","n":1.0000000000000003e+18,"p":210.24999999999994,"np":2.1025e+20,"sigma":216.29384559000002,"rho":0.00462334005515612},{"N":100000000000000.0,"kind":"p","n":2102499.9557949393,"p":100000002102499.95,"np":2.1025e+20,"sigma":0.007690448459649463,"rho":130.03142862823123},{"N":1e+16,"kind":"p","n":21024.9999999558,"p":1.0000000000021024e+16,"np":2.1025e+20,"sigma":0.7690447843261644,"rho":1.300314390502236},{"N":1e+18,"kind":"p","n":210.24999999999994,"p":1.0000000000000003e+18,"np":2.1025e+20,"sigma":76.90447843200006,"rho":0.013003143905126578}],"frac_1e16":2.0023934748875001e-07},"lab":{"roles":{"P":{"el":"P","role":"donor","type":"n-type","majority":"electron","extra":1},"B":{"el":"B","role":"acceptor","type":"p-type","majority":"hole","extra":-1}},"atoms_si":4.994023465124319e+22,"frac_1e16":2.0023934748875001e-07,"n16":{"N":1e+16,"kind":"n","n":1.0000000000021024e+16,"p":21024.9999999558,"np":2.1025e+20,"sigma":2.1629384559061644,"rho":0.4623340055142944},"intrinsic":{"N":0,"kind":"n","n":14500000000.0,"p":14500000000.0,"np":2.1025e+20,"sigma":4.251375698319e-06,"rho":235217.97906390665},"ratio_rho":508762.0124378548,"ni":14500000000.0,"mu_n":1350.0,"mu_p":480.0,"q":1.602176634e-19}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=6";
 const KEY="lab6-2027-v1";
 const ORDER=["1a", "1b", "2a", "3a", "3b", "4a", "5a"];
 const SAVES={"1a": {"radio": "p1"}, "5a": {"text": "e5"}};
@@ -152,7 +178,6 @@ try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const L=R.lab;
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -188,8 +213,7 @@ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const id=b.da
  markDone(id)});
 document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check;const ok=CHECKS[id]();if(ok)markDone(id);else save()});
 function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?",v=id=>ST[id]||"?";$("sum").textContent=SUMMARY(v,sel).join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 Object.values(SAVES).forEach(sv=>{if(sv.radio&&ST[sv.radio]){const r=document.querySelector(`input[name="${sv.radio}"][value="${ST[sv.radio]}"]`);if(r)r.checked=true}});
 RESTORE.forEach(id=>{if(ST[id]!=null&&$(id))$(id).value=ST[id]});

@@ -42,8 +42,16 @@ svg{width:100%;height:auto;display:block}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .note{font-size:14px;color:var(--slate)}
 .hidden{display:none}
-pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
 a{color:var(--teal)}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;margin-top:12px}
+header nav a{padding:4px 0}
+#fin,#handin{scroll-margin-top:72px}
+#handin details{border-top:1px solid var(--mist);padding-top:12px}
+#handin summary{color:var(--teal);cursor:pointer;font-weight:600}
+#fin .prompt{font-weight:600;border-left:4px solid var(--amber);padding-left:14px}
+#fin .action{display:inline-block;background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+#fin .action:hover{text-decoration:underline}
 </style>
 <style>
 .step.locked > *:not(.tag){display:none}
@@ -70,8 +78,16 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
 
 </head>
 <body><main>
-<header><div class="kicker">2182209 · Class 4 · Lab</div><h1>Making and diluting a CuSO<sub>4</sub> bath</h1>
-<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. Nothing to install; a calculator helps.</div></header>
+<header><div class="kicker">2182209 · Semester 2/2026 · Class 4 · Lab</div><h1>Making and diluting a CuSO<sub>4</sub> bath</h1>
+<div class="sub">About 30 minutes. Works in class or on your own, on a laptop or a phone. A calculator helps.</div>
+<nav aria-label="Class links">
+<a href="../start.html">Start Here</a>
+<a href="before.html#essentials">Before Class Essentials</a>
+<a href="after.html">After Class</a>
+<a href="#handin">Submit lab</a>
+<a href="#fin">Exit Ticket</a>
+</nav>
+</header>
 <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
 
 <section class="card"><h2>How this lab works</h2>
@@ -131,22 +147,32 @@ button.sm{width:38px;font-size:12px;padding:2px 9px;margin:0;background:transpar
  <textarea id="e5"></textarea><button data-save="5a">Save</button></div>
 </section>
 
-<section class="card" id="fin"><h2>Finish: Exit Ticket and feedback</h2>
-<div class="step" data-step="fin"><p>Copy your answers, open the Exit Ticket, choose <b>Class 4</b>, paste them in the Exit Ticket box, and answer the feedback questions. Choose "On my own" if you did this lab outside class.</p>
-<pre class="sum" id="sum"></pre>
-<button id="copy">Copy my answers</button><a id="exitlink" target="_blank" rel="noopener"><button class="ghost" type="button">Open Exit Ticket and feedback</button></a>
-<p class="note" id="copied"></p>
-<p class="note">Want the code? <a href="solutions_lab.py">solutions_lab.py</a> computes every value on this page; it runs in desktop Python, or open the slides and press D on any slide marked "D · Python".</p></div>
-<button class="ghost" id="reset">Clear my answers on this device</button>
-</section>
-<section class="card" id="handin"><h2>Hand in: your answer file for myCourseVille</h2>
-<p>Download your answers as a file and upload it to this lab's assignment in myCourseVille. You can download at any point, and again after more steps; upload the latest file. The file records the steps you finished, your answers, and the checks where the expected value was shown after two tries. It holds no name or student ID: myCourseVille records who uploaded it.</p>
+<section class="card" id="handin">
+<h2>Submit Lab 4 in myCourseVille</h2>
+<p>Download your answers at any time. If you do more steps, download again. Submit your latest <b>.json</b> file only to the <b>Lab 4</b> assignment in <a href="https://www.mycourseville.com/" target="_blank" rel="noopener">myCourseVille</a>.</p>
 <button id="dlJson" type="button">Download my answer file (.json)</button>
-<p class="note" id="dlNote"></p></section>
+<p class="note" id="dlNote" role="status"></p>
+<details>
+<summary>Review my lab answers</summary>
+<p class="note">The file records your answers, completed steps and checks that showed a value after two tries. myCourseVille identifies you when you upload it.</p>
+<pre class="sum" id="sum"></pre>
+<button id="copy" type="button" class="ghost">Copy summary for my notes</button>
+<p class="note" id="copied" role="status"></p>
+<p class="note">Explore the calculations in <a href="solutions_lab.py">solutions_lab.py</a> or press D on a slide marked “D · Python”.</p>
+<button class="ghost" id="reset" type="button">Clear my answers on this device</button>
+</details>
+</section>
+<section class="card" id="fin" data-step="fin">
+<h2>Class 4 Exit Ticket</h2>
+<p class="prompt">You double the volume of a copper sulfate solution by adding water. What happens to the Cu²⁺ concentration, and why?</p>
+<p>Answer in your own words in one or two sentences, even if your lab is unfinished. Enter your name and student ID. No sign-in is required.</p>
+<a class="action" id="exitlink" href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=4" target="_blank" rel="noopener">Open the Exit Ticket</a>
+<h3>Optional teaching feedback</h3>
+<p><a href="https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=4#feedback" target="_blank" rel="noopener">Give anonymous feedback</a> on a separate form. Leave out identifying details.</p>
+</section>
 </main>
 <script>
 const R = {"meta":{"numpy":"2.2.5","scipy":"1.14.1","python":"3.13.18"},"lecture":{"M_CuSO4":159.6036,"M_H2O":18.0154,"M_hydrate":249.6806,"cases":[{"case":"A","C":0.1,"V_mL":20.0,"n":0.002},{"case":"B","C":0.05,"V_mL":40.0,"n":0.002},{"case":"C","C":0.02,"V_mL":100.0,"n":0.002}],"V_stock":20.0,"m_1L_0p25":62.42015,"ions":[{"cation":"Cu2+","anion":"SO4 2-","c_cat":0.1,"c_an":0.1,"c_total":0.2,"charge":0.0},{"cation":"Na+","anion":"Cl-","c_cat":0.1,"c_an":0.1,"c_total":0.2,"charge":0.0},{"cation":"Na+","anion":"SO4 2-","c_cat":0.2,"c_an":0.1,"c_total":0.30000000000000004,"charge":0.0}],"cl_50":0.0014104372355430183,"upw_Mohm_cm":18.18},"lab":{"cases":[{"case":"A","C":0.1,"V_mL":20.0,"n":0.002},{"case":"B","C":0.05,"V_mL":40.0,"n":0.002},{"case":"C","C":0.02,"V_mL":100.0,"n":0.002}],"V_stock":20.0,"M_hydrate":249.6806,"m_250mL_0p1":6.242015,"m_500mL_0p2":24.96806,"ions_0p1":{"cation":"Cu2+","anion":"SO4 2-","c_cat":0.1,"c_an":0.1,"c_total":0.2,"charge":0.0},"cl_50":0.0014104372355430183}};
-const EXIT_URL = "https://soorathep.github.io/course-2182209/teaching/2182209/2027-draft/exit.html?s=4";
 const $=id=>document.getElementById(id);
 const fmt=(x,d=0)=>x==null||!isFinite(x)?"–":Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const KEY="lab4-2027-v1"; let ST={};
@@ -158,7 +184,6 @@ function drawM(){const V=+$("sv").value,Cc=+$("sc").value;$("svv").textContent=V
 $("sv").oninput=drawM;$("sc").oninput=drawM;
 const ORDER=["1a","1b","2a","3a","3b","4a","5a"];
 function refresh(){let open=true;ORDER.forEach(id=>{const el=document.querySelector(`[data-step="${id}"]`),done=!!ST["done_"+id];el.classList.toggle("done",done);el.classList.toggle("locked",!done&&!open);if(!done&&open)open=false});
- document.querySelector('[data-step="fin"]').classList.toggle("locked",!ORDER.every(id=>ST["done_"+id]));
  const n=ORDER.filter(id=>ST["done_"+id]).length;$("pbar").style.width=(100*n/ORDER.length)+"%";$("ptext").textContent=`${n} of ${ORDER.length} steps done`;summary();save()}
 function need(id,msg){const st=document.querySelector(`[data-step="${id}"]`);let f=st.querySelector(".need");if(!f){f=document.createElement("div");f.className="fb bad need";st.appendChild(f)}f.textContent=msg;return false}
 function markDone(id){const nd=document.querySelector(`[data-step="${id}"] .need`);if(nd)nd.textContent="";ST["done_"+id]=true;refresh()}
@@ -187,8 +212,7 @@ function summary(){const sel=(id,map)=>map[ST[id]]||ST[id]||"?";
  `2. Stock volume ${ST.c2a||"?"} mL; then ${sel("c2b",{b:"fill to the 80.0 mL mark"})}`,
  `3. Hydrate for 250 mL of 0.100 M: ${ST.c3a||"?"} g; for 500 mL of 0.200 M: ${ST.c3b||"?"} g; factor ${ST.c3c||"?"}`,
  `4. [Cu2+] ${ST.c4a||"?"}; total ions ${ST.c4b||"?"} mol/L; Cl- ${ST.c4c||"?"} mol/L; carriers: ${sel("c4d",{b:"ions"})}`,`5. ${ST.e5||"?"}`].join("\n")}
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Copied. Paste it into the Exit Ticket box."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
-$("exitlink").href=EXIT_URL;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copied").textContent="Summary copied for your notes."}catch(e){$("copied").textContent="Copy did not work here. Select the text above and copy it."}};
 $("reset").onclick=()=>{if(confirm("Clear all answers saved on this device?")){ST={};save();location.reload()}};
 if(ST.p1){const r=document.querySelector(`input[name="p1"][value="${ST.p1}"]`);if(r)r.checked=true}
 ["e5","c1a","c1b","c1c","c2a","c2b","c3a","c3b","c3c","c4a","c4b","c4c","c4d"].forEach(id=>{if(ST[id]!=null)$(id).value=ST[id]});

@@ -1,4 +1,4 @@
-"""Class 4 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 4 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Solutions, concentration and electrolytes: the CuSO4 bath used to plate copper wiring.
 Every number on the Class 4 slides and in Lab 4 comes from this module.

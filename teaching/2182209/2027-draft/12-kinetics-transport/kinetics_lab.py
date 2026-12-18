@@ -1,4 +1,4 @@
-"""Class 12 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 12 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Electrode kinetics (Butler-Volmer) and mass transport (limiting current). Every number on
 the Class 12 slides and in Lab 12 comes from this module.

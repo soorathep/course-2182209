@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>2182209 · Class 11 · Before class · The double layer and supercapacitors</title><style>
+<meta name="robots" content="noindex"><title>2182209 · Semester 2/2026 · Class 11 · Before class · The double layer and supercapacitors</title><style>
 :root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -48,10 +48,28 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 .q{margin:12px 0 4px;font-weight:600}.key{background:#fdf6e9;border-left:4px solid var(--amber);border-radius:6px;padding:8px 12px;margin:10px 0}
 .time{float:right;font-size:13px;color:var(--slate);font-weight:400}.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:15px}
 .answers-note{font-size:14px;color:var(--slate)}
+#essentials{border-top:4px solid var(--teal);break-inside:avoid}
+#essentials h3{margin-top:10px}
+@media screen and (max-width:640px){
+  header h1{font-size:25px}
+  .card{padding:14px;overflow-wrap:anywhere}
+  table{display:block;overflow-x:auto;white-space:normal}
+  th,td{min-width:72px;overflow-wrap:normal}
+  .time{float:none;display:block}
+  .nav a{padding:5px 0;font-size:16px}
+}
 @page{size:A4;margin:14mm 12mm}
-@media print{.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+@media print{body{font-size:15px;line-height:1.42}#full-notes{break-before:page}.card{margin:8px 0}h2,h3{break-after:avoid}table,.key,li{break-inside:avoid}.card.ans{break-before:page}.hd{break-inside:avoid}details{display:block}details>*{display:block}.prog,.nav{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head>
-<body><main><header><div class="kicker">2182209 · Class 11 · Before class</div><h1>The double layer and supercapacitors</h1><div class="sub">About 30 minutes. Read it before Class 11, try the questions, and bring what is still unclear.</div><div class="nav"><a href="class11-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div></header>
+<body><main><header><div class="kicker">2182209 · Semester 2/2026 · Class 11 · Before class</div><h1>The double layer and supercapacitors</h1><div class="sub">Start with the 5–10 minute warm-up for Class 11. Allow about 30 minutes for the full notes. Bring one question to class.</div><nav class="nav"><a href="../start.html">Start Here</a><a href="../">All classes</a><a href="#full-notes">Jump to full notes</a></nav><div class="nav"><a href="class11-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="after.html">After class</a></div><p class="note nav">For larger slides, turn your phone sideways or use a larger screen.</p></header>
+
+    <section id="essentials" class="card">
+      <h2>Before Class Essentials <span class="time">5–10 min</span></h2>
+      <h3>Distinguish stored charge from stored energy</h3><p>In an ideal electric double-layer capacitor, ions gather near charged electrode surfaces. Capacitance C is measured in farads. Use Q = CV for charge in coulombs and E = ½CV² for energy in joules.</p>
+      <div class="key"><b>Worked example</b><p>A 4.0 F supercapacitor at 2.0 V stores Q = (4.0 F)(2.0 V) = 8.0 C and E = ½ × 4.0 × 2.0² = 8.0 J. The numerical values happen to match here, but they describe different quantities.</p></div>
+      <h3>Try it yourself</h3><p>The same device discharges to 1.0 V. What charge and energy remain? How much energy has it delivered to an ideal load?</p><details><summary>Check your reasoning</summary><p>It holds 4.0 C and 2.0 J. Halving the voltage leaves half the charge and a quarter of the energy because voltage is squared in the energy formula. The load received 8.0 J − 2.0 J = 6.0 J.</p></details>
+    </section>
+    <h2 id="full-notes">Full notes</h2>
 <section class="card"><div class="hd"><h2>The question for Class 11 <span class='time'>3 min</span></h2><p>From Class 7 to Class 10, electrons crossed from an electrode into an ion by a reaction. Class 11 stores charge at a surface with no reaction at all. That is how a supercapacitor works, and how every bit of DRAM memory in a computer holds a 1 or a 0.</p></div></section><section class="card"><div class="hd"><h2>What a capacitor is <span class='time'>7 min</span></h2><p>A <b>capacitor</b> is two conductors separated by an insulator. Push electrons onto one side and the other side loses the same number: the two sides carry +Q and −Q. Nothing crosses the insulator.</p>
 </div><div class="key">Q = C × V: the charge stored is the capacitance times the voltage</div>
 <p>Capacitance C is in farads: 1 F = 1 C/V. One farad is large; circuit capacitors are usually microfarads (µF, 10<sup>−6</sup> F) or picofarads (pF, 10<sup>−12</sup> F).</p>
@@ -66,5 +84,5 @@ details{background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0
 <p class="q">6. Is SiO<sub>2</sub> a conductor or an insulator? (Classes 2 and 6)</p><details><summary>Answer</summary>An insulator. It is the layer between the plates of capacitors on a chip.</details>
 <p>If you got 5 or 6 right, you are ready. If not, reread the section on what a capacitor is.</p></section><section class="card"><div class="hd"><h2>Words to know</h2><p><b>capacitor, capacitance C, farad</b> · <b>permittivity ε, dielectric</b> · <b>electric double layer</b> · <b>Faradaic, non-Faradaic</b> · <b>supercapacitor, EDLC</b> · <b>pseudocapacitor</b>.</p>
 <p>Want more? OpenStax <i>University Physics</i> Volume 2, Section 8.1 (Capacitors and capacitance), free online.</p></div></section>
-<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · draft for 2027</p>
+<p class="note">2182209 Chemistry for Semiconductor Engineering · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · Semester 2/2026</p>
 </main></body></html>

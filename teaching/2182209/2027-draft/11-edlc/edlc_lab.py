@@ -1,4 +1,4 @@
-"""Class 11 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 11 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 The electric double layer and supercapacitors (EDLCs). Every number on the Class 11 slides
 and in Lab 11 comes from this module.

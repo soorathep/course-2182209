@@ -1,4 +1,4 @@
-"""Class 14 of 2182209 Chemistry for Semiconductor Engineering (2027 draft).
+"""Class 14 of 2182209 Chemistry for Semiconductor Engineering (Semester 2/2026).
 
 Review in three stations. Every number on the Class 14 slides and in Lab 14 comes from this
 module. The formulas are the same as in the Class 6, 9, 10, 11 and 13 modules; they are

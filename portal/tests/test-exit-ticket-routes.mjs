@@ -74,4 +74,44 @@ await check("CSV has attachment MIME and no shared cache",async()=>{const respon
 await check("Session creation returns only readiness and HttpOnly cookie",async()=>{const response=await sessionRoute.POST(req({}));assert.equal(response.status,200);assert.deepEqual(await response.json(),{ready:true});assert.match(response.headers.get("set-cookie"),/HttpOnly/);assert.deepEqual(calls,[["session"]]);});
 await check("Session creation rejects unknown fields before storage",async()=>{const response=await sessionRoute.POST(req({studentId:"another-student"}));assert.equal(response.status,400);assert.equal(calls.length,0);});
 await check("Session creation rejects cross-origin requests before storage",async()=>{const response=await sessionRoute.POST(req({}, {origin:"https://evil.test"}));assert.equal(response.status,403);assert.equal(calls.length,0);});
+
+const pages = await route("app/api/pages-exit-tickets/[number]/route.ts");
+const pagesOrigin = "https://soorathep.github.io";
+const pagesBody = {
+  studentName: submitted.studentName, studentId: submitted.studentId, answer: submitted.answer,
+  uncertainty: submitted.uncertainty, revision: 0, ticketKey: "1b4a3aba-e887-4141-a0c8-ea11c2fe6156",
+};
+const sendPage = (number, fields = {}, origin = pagesOrigin) => pages.POST(
+  req({ ...pagesBody, question: edition.course2027ExitQuestion(number), ...fields }, { origin }), params(number)
+);
+await check("Pages allows only the course origin and a write-only ticket route", async () => {
+  assert.equal(pages.GET, undefined);
+  assert.equal(pages.OPTIONS(req({}, { origin: pagesOrigin })).status, 204);
+  assert.equal(pages.OPTIONS(req()).status, 403);
+  assert.equal((await sendPage(1, {}, "https://example.test")).status, 403);
+  assert.equal((await sendPage(1, { question: "Altered" })).status, 409);
+  assert.equal((await sendPage(1, { ticketKey: "12345" })).status, 400);
+  assert.equal((await sendPage(1, { studentName: " " })).status, 400);
+  assert.equal((await sendPage(1, { pace: "Too fast" })).status, 400);
+  assert.equal((await sendPage(15)).status, 404);
+  assert.equal(calls.length, 0);
+});
+for (let lesson = 1; lesson <= 14; lesson++) {
+  await check("Pages saves the right class question and returns only a receipt for Class " + lesson, async () => {
+    const response = await sendPage(lesson);
+    assert.equal(response.headers.get("access-control-allow-origin"), pagesOrigin);
+    assert.equal(response.headers.has("set-cookie"), false);
+    assert.deepEqual(await response.json(), { saved: true, revision: 1 });
+    assert.equal(calls[0][1], "pages:" + pagesBody.ticketKey);
+    assert.equal(calls[0][2], lesson);
+    assert.equal(calls[0][3], edition.course2027ExitQuestion(lesson));
+    assert.equal(calls[0][5], "2027");
+  });
+}
+await check("Identical Pages retry gets a receipt and conflicting edits are rejected", async () => {
+  conflict = true;
+  assert.equal((await sendPage(1)).status, 200);
+  assert.equal((await sendPage(1, { answer: "Different" })).status, 409);
+  conflict = false;
+});
 console.log(JSON.stringify({status:"passed",checkCount:checks.length,checks,limits:["Storage responses and authenticated identity are controlled seams, not actual D1 or hosted dispatch.","Run local D1 integration for unique records, revision conflicts, filtering, pagination, and persistence."]},null,2));
