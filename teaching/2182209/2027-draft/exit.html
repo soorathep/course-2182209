@@ -193,7 +193,10 @@ form > .status.err { background: #fbeee9; border-left: 4px solid #BE654C; paddin
   <p><a href="start.html">Start Here</a> · <a href="./">All Semester 2/2026 classes</a></p>
 </main>
 <script>
-const PORTAL = 'https://semiconductor-chemistry-2182209.soorathep-k.chatgpt.site';
+// Shared relay (private repo soorathep/course-feedback): named tickets -> responses/2182209/tickets/, feedback -> responses/2182209/.
+const RELAY_URL = 'https://course-feedback-relay.ecs-thailand-election.workers.dev/';
+const COURSE = '2182209';
+const EDITION = '2026';
 const questions = [
   "A silicon atom gains one electron. What changes about its charge, and why is it still silicon?",
   "Graphite and silicon dioxide both have covalent bonds. Why can graphite carry current along its layers while silicon dioxide insulates a wire?",
@@ -210,7 +213,7 @@ const questions = [
   "A copper wire lies in the Cu²⁺ region of a Pourbaix diagram. What can you predict about its stability, and what else would you need to predict its lifetime?",
   "A sensor needs 5 W for 4 s. A battery can deliver 2 W and 100 J, and a supercapacitor can deliver 6 W and 25 J. Which can run the sensor, and why? Assume compatible voltages and ideal delivery."
 ];
-// Keep the portal-validated question stable. Each cue specifies the evidence to include in the same answer.
+// Keep the question identical to the slide, lab and syllabus. Each cue specifies the evidence to include in the same answer.
 const ticketCues = [
   {
     "clo": [
@@ -407,22 +410,24 @@ ticketForm.addEventListener('submit', async event => {
   ticketStatus('Saving your ticket…');
   updateButtons();
   try {
-    const response = await fetch(PORTAL + '/api/pages-exit-tickets/' + currentClass, {
+    const response = await fetch(RELAY_URL, {
       method: 'POST',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
       cache: 'no-store',
       redirect: 'error',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...fields, ticketKey: ticket.ticketKey, revision: ticket.revision, question: questions[currentClass - 1] }),
+      body: JSON.stringify({ course: COURSE, session: currentClass, kind: 'ticket', edition: EDITION,
+        student_name: fields.studentName, student_id: fields.studentId, exit_ticket: fields.answer, unclear: fields.uncertainty,
+        question: questions[currentClass - 1], ticket_key: ticket.ticketKey, revision: ticket.revision + 1 }),
     });
     const receipt = await response.json();
     if (response.ok && receipt.saved === true && receipt.revision === ticket.revision + 1) {
       ticket.revision = receipt.revision;
       ticket.saved = true;
       ticketStatus('Exit Ticket saved for Class ' + currentClass + '.', 'ok');
-    } else if (response.status >= 400 && response.status < 500 && receipt.message) {
-      ticketStatus(receipt.message, 'err');
+    } else if (response.status >= 400 && response.status < 500 && (receipt.error || receipt.message)) {
+      ticketStatus(receipt.error || receipt.message, 'err');
     } else {
       throw new Error('No receipt');
     }
@@ -452,14 +457,15 @@ $('f').addEventListener('submit', async (event) => {
 
   const form = event.currentTarget;
   try {
-    const response = await fetch(`${PORTAL}/api/teaching-feedback-2027/${number}`, {
+    const response = await fetch(RELAY_URL, {
       method: 'POST',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
       cache: 'no-store',
       redirect: 'error',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, course: COURSE, session: number, kind: 'feedback', edition: EDITION,
+        ...(number === TOTAL ? { course_scope: 'pre-midterm' } : {}) }),
     });
     const result = await response.json().catch(() => null);
     if (response.status === 201 && result?.saved === true) {
@@ -470,7 +476,7 @@ $('f').addEventListener('submit', async (event) => {
       return;
     }
     if (response.status >= 400 && response.status < 500) {
-      status(result?.message || 'Your feedback was rejected. Check what you entered and try again.', 'err');
+      status(result?.error || result?.message || 'Your feedback was rejected. Check what you entered and try again.', 'err');
       return;
     }
     throw new Error('Delivery unconfirmed');
